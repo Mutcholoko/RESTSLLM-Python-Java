@@ -1,0 +1,264 @@
+```java
+import io.restassured.RestAssured;
+import io.restassured.response.Response;
+import org.junit.jupiter.api.Test;
+
+import static org.hamcrest.Matchers.*;
+import static org.junit.jupiter.api.Assertions.*;
+
+class PetsApiIntegrationTest {
+
+    @Test
+    void createPetWithValidDataReturnsCreated() {
+        // Arrange
+        String petName = "Buddy";
+        int petAge = 3;
+
+        // Act
+        Response response = RestAssured
+            .given()
+            .contentType("application/json")
+            .body("{ \"name\": \"" + petName + "\", \"age\": " + petAge + " }")
+            .post("/pets");
+
+        // Assert
+        response.then().statusCode(201);
+        assertNotNull(response.jsonPath().getInt("id"));
+        assertEquals(petName, response.jsonPath().getString("name"));
+        assertEquals(petAge, response.jsonPath().getInt("age"));
+    }
+
+    @Test
+    void createPetWithoutNameReturnsBadRequest() {
+        // Arrange
+        int petAge = 3;
+
+        // Act
+        Response response = RestAssured
+            .given()
+            .contentType("application/json")
+            .body("{ \"age\": " + petAge + " }")
+            .post("/pets");
+
+        // Assert
+        response.then().statusCode(400);
+    }
+
+    @Test
+    void createPetWithEmptyNameReturnsBadRequest() {
+        // Arrange
+        String petName = "";
+        int petAge = 3;
+
+        // Act
+        Response response = RestAssured
+            .given()
+            .contentType("application/json")
+            .body("{ \"name\": \"" + petName + "\", \"age\": " + petAge + " }")
+            .post("/pets");
+
+        // Assert
+        response.then().statusCode(400);
+    }
+
+    @Test
+    void createPetWithAgeBelowMinimumReturnsBadRequest() {
+        // Arrange
+        String petName = "Buddy";
+        int petAge = -1;
+
+        // Act
+        Response response = RestAssured
+            .given()
+            .contentType("application/json")
+            .body("{ \"name\": \"" + petName + "\", \"age\": " + petAge + " }")
+            .post("/pets");
+
+        // Assert
+        response.then().statusCode(400);
+    }
+
+    @Test
+    void createPetWithAgeAboveMaximumReturnsBadRequest() {
+        // Arrange
+        String petName = "Buddy";
+        int petAge = 30;
+
+        // Act
+        Response response = RestAssured
+            .given()
+            .contentType("application/json")
+            .body("{ \"name\": \"" + petName + "\", \"age\": " + petAge + " }")
+            .post("/pets");
+
+        // Assert
+        response.then().statusCode(400);
+    }
+
+    @Test
+    void deletePetWithValidIdReturnsNoContent() {
+        // Arrange
+        int petId = 1; // This ID should match an existing pet in the system
+
+        // Act
+        Response response = RestAssured
+            .given()
+            .delete("/pets/" + petId);
+
+        // Assert
+        response.then().statusCode(204);
+    }
+
+    @Test
+    void deletePetWithInvalidIdReturnsNotFound() {
+        // Arrange
+        int invalidPetId = 999999;
+
+        // Act
+        Response response = RestAssured
+            .given()
+            .delete("/pets/" + invalidPetId);
+
+        // Assert
+        response.then().statusCode(404);
+    }
+
+    @Test
+    void getPetWithValidIdReturnsOK() {
+        // Arrange
+        int petId = 1; // Ensure this ID exists in the system
+
+        // Act
+        Response response = RestAssured
+            .given()
+            .get("/pets/" + petId);
+
+        // Assert
+        response.then().statusCode(200);
+        assertEquals(petId, response.jsonPath().getInt("id"));
+    }
+
+    @Test
+    void getPetWithInvalidIdReturnsNotFound() {
+        // Arrange
+        int invalidPetId = 999999;
+
+        // Act
+        Response response = RestAssured
+            .given()
+            .get("/pets/" + invalidPetId);
+
+        // Assert
+        response.then().statusCode(404);
+    }
+
+    @Test
+    void updatePetWithValidDataReturnsOK() {
+        // Arrange
+        int petId = 1; // Ensure this ID exists in the system
+        String newName = "UpdatedPet";
+        int newAge = 5;
+
+        // Act
+        Response response = RestAssured
+            .given()
+            .contentType("application/json")
+            .body("{ \"name\": \"" + newName + "\", \"age\": " + newAge + " }")
+            .put("/pets/" + petId);
+
+        // Assert
+        response.then().statusCode(200);
+        assertEquals(newName, response.jsonPath().getString("name"));
+        assertEquals(newAge, response.jsonPath().getInt("age"));
+    }
+
+    @Test
+    void updatePetWithInvalidIdReturnsNotFound() {
+        // Arrange
+        int invalidPetId = 999999;
+        String newName = "UpdatedPet";
+        int newAge = 5;
+
+        // Act
+        Response response = RestAssured
+            .given()
+            .contentType("application/json")
+            .body("{ \"name\": \"" + newName + "\", \"age\": " + newAge + " }")
+            .put("/pets/" + invalidPetId);
+
+        // Assert
+        response.then().statusCode(404);
+    }
+
+    @Test
+    void updatePetWithoutNameReturnsBadRequest() {
+        // Arrange
+        int petId = 1; // Ensure this ID exists in the system
+        int newAge = 5;
+
+        // Act
+        Response response = RestAssured
+            .given()
+            .contentType("application/json")
+            .body("{ \"age\": " + newAge + " }")
+            .put("/pets/" + petId);
+
+        // Assert
+        response.then().statusCode(400);
+    }
+
+    @Test
+    void updatePetWithEmptyNameReturnsBadRequest() {
+        // Arrange
+        int petId = 1; // Ensure this ID exists in the system
+        String newName = "";
+        int newAge = 5;
+
+        // Act
+        Response response = RestAssured
+            .given()
+            .contentType("application/json")
+            .body("{ \"name\": \"" + newName + "\", \"age\": " + newAge + " }")
+            .put("/pets/" + petId);
+
+        // Assert
+        response.then().statusCode(400);
+    }
+
+    @Test
+    void updatePetWithAgeBelowMinimumReturnsBadRequest() {
+        // Arrange
+        int petId = 1; // Ensure this ID exists in the system
+        String newName = "Buddy";
+        int newAge = -1;
+
+        // Act
+        Response response = RestAssured
+            .given()
+            .contentType("application/json")
+            .body("{ \"name\": \"" + newName + "\", \"age\": " + newAge + " }")
+            .put("/pets/" + petId);
+
+        // Assert
+        response.then().statusCode(400);
+    }
+
+    @Test
+    void updatePetWithAgeAboveMaximumReturnsBadRequest() {
+        // Arrange
+        int petId = 1; // Ensure this ID exists in the system
+        String newName = "Buddy";
+        int newAge = 30;
+
+        // Act
+        Response response = RestAssured
+            .given()
+            .contentType("application/json")
+            .body("{ \"name\": \"" + newName + "\", \"age\": " + newAge + " }")
+            .put("/pets/" + petId);
+
+        // Assert
+        response.then().statusCode(400);
+    }
+}
+```

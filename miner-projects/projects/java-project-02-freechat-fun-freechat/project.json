@@ -1,0 +1,15 @@
+{
+  "full_name": "freechat-fun/freechat",
+  "repo_url": "https://github.com/freechat-fun/freechat",
+  "license": "",
+  "stars": 0,
+  "lang": "Java",
+  "openapi_paths": [
+    "freechat-sdk/java/api/openapi.yaml"
+  ],
+  "openapi_versions": [
+    "3.x"
+  ],
+  "size_bucket": "large",
+  "domain": "tasks"
+}

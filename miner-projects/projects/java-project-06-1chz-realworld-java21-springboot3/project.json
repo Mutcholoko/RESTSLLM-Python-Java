@@ -1,0 +1,15 @@
+{
+  "full_name": "1chz/realworld-java21-springboot3",
+  "repo_url": "https://github.com/1chz/realworld-java21-springboot3",
+  "license": "",
+  "stars": 0,
+  "lang": "Java",
+  "openapi_paths": [
+    "api-docs/openapi.yaml"
+  ],
+  "openapi_versions": [
+    "3.x"
+  ],
+  "size_bucket": "medium",
+  "domain": "tasks"
+}

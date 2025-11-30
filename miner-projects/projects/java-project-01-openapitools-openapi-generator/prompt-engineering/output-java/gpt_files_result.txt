@@ -1,0 +1,274 @@
+# File: 0_system_command.txt
+Default prompt files for OpenAPI to TSL conversion and TSL to integration tests generation.
+
+---
+
+# File: 1_exemple_openapi_to_tsl.txt
+
+**OpenAPI Input**
+```
+openapi: 3.0.1
+info:
+  title: User API
+  description: API for managing users
+  version: 1.0.0
+paths:
+  /users:
+    get:
+      summary: Get a list of users
+      operationId: listUsers
+      parameters:
+        - in: query
+          name: page
+          schema:
+            type: integer
+            minimum: 1
+          required: true
+        - in: query
+          name: size
+          schema:
+            type: integer
+            minimum: 1
+          required: true
+        - in: query
+          name: sort
+          schema:
+            type: string
+            enum: [asc, desc]
+          required: false
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/User'
+        '400':
+          description: Invalid parameters
+components:
+  schemas:
+    User:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+```
+
+**TSL Output**
+```
+Category: Parameter page
+Choices:
+  C1: Valid (>= 1)
+  C2: Invalid (< 1)
+
+Category: Parameter size
+Choices:
+  C1: Valid (>= 1)
+  C2: Invalid (< 1)
+
+Category: Parameter sort
+Choices:
+  C1: Ascending (asc)
+  C2: Descending (desc)
+  C3: Omitted
+
+Category: API Response
+Choices:
+  C1: 200 OK
+  C2: 400 Bad Request
+```
+
+---
+
+# File: 2_exemple_tsl_to_integration_tests.txt
+
+**TSL Input**
+```
+Category: Parameter page
+Choices:
+  C1: Valid (>= 1)
+  C2: Invalid (< 1)
+
+Category: Parameter size
+Choices:
+  C1: Valid (>= 1)
+  C2: Invalid (< 1)
+
+Category: Parameter sort
+Choices:
+  C1: Ascending (asc)
+  C2: Descending (desc)
+  C3: Omitted
+
+Category: API Response
+Choices:
+  C1: 200 OK
+  C2: 400 Bad Request
+```
+
+**Integration Test Output**
+```java
+import io.restassured.RestAssured;
+import io.restassured.response.Response;
+import org.junit.jupiter.api.Test;
+
+import static org.hamcrest.Matchers.*;
+import static org.junit.jupiter.api.Assertions.*;
+
+class UserApiIntegrationTest {
+
+    @Test
+    void testValidParameters() {
+        // Arrange
+        int page = 1;
+        int size = 10;
+        String sort = "asc";
+
+        // Act
+        Response response = RestAssured
+            .given()
+            .queryParam("page", page)
+            .queryParam("size", size)
+            .queryParam("sort", sort)
+            .get("/users");
+
+        // Assert
+        response.then().statusCode(200);
+        assertNotNull(response.jsonPath().getList("$"));
+    }
+
+    @Test
+    void testInvalidPageParameter() {
+        // Arrange
+        int page = 0;
+        int size = 10;
+        String sort = "asc";
+
+        // Act
+        Response response = RestAssured
+            .given()
+            .queryParam("page", page)
+            .queryParam("size", size)
+            .queryParam("sort", sort)
+            .get("/users");
+
+        // Assert
+        response.then().statusCode(400);
+    }
+
+    @Test
+    void testInvalidSizeParameter() {
+        // Arrange
+        int page = 1;
+        int size = 0;
+        String sort = "asc";
+
+        // Act
+        Response response = RestAssured
+            .given()
+            .queryParam("page", page)
+            .queryParam("size", size)
+            .queryParam("sort", sort)
+            .get("/users");
+
+        // Assert
+        response.then().statusCode(400);
+    }
+
+    @Test
+    void testOmittedSortParameter() {
+        // Arrange
+        int page = 1;
+        int size = 10;
+
+        // Act
+        Response response = RestAssured
+            .given()
+            .queryParam("page", page)
+            .queryParam("size", size)
+            .get("/users");
+
+        // Assert
+        response.then().statusCode(200);
+        assertNotNull(response.jsonPath().getList("$"));
+    }
+
+    @Test
+    void testDescendingSortParameter() {
+        // Arrange
+        int page = 1;
+        int size = 10;
+        String sort = "desc";
+
+        // Act
+        Response response = RestAssured
+            .given()
+            .queryParam("page", page)
+            .queryParam("size", size)
+            .queryParam("sort", sort)
+            .get("/users");
+
+        // Assert
+        response.then().statusCode(200);
+        assertNotNull(response.jsonPath().getList("$"));
+    }
+}
+```
+
+---
+
+# File: 3_convert_openapi_to_tsl.txt
+
+1. Extract all endpoints and their parameters from the OpenAPI specification.
+
+2. Transform each unique parameter into a category.
+
+3. Derive meaningful choices for each category based on:
+   - Constraints (e.g., minimum/maximum values)
+   - Data types (e.g., string, integer)
+   - Enumerations or fixed set of values
+
+4. Include a category for expected API responses based on response codes in the OpenAPI specification.
+
+5. Ensure test conditions for boundary values (e.g., minimum constraints).
+
+---
+
+# File: 4_convert_tsl_to_integration_tests_1.txt
+
+1. Parse the TSL categories and choices.
+
+2. Implement tests that verify all valid combinations (positive test cases).
+
+3. Implement tests for invalid inputs and boundary cases (negative test cases).
+
+4. Follow Arrange, Act, Assert (AAA) pattern.
+
+5. Use REST-assured to simulate HTTP requests and validations.
+
+---
+
+# File: 5_convert_tsl_to_integration_tests_2.txt
+
+Examples of valid parameter tests:
+- Use combinations of valid 'page', 'size', and 'sort' parameters to ensure correct behavior. Ensure success (200 OK).
+
+Examples of invalid parameter tests:
+- Use invalid boundary value parameters for 'page' and 'size' to ensure client error (400 Bad Request).
+
+Examples with optional parameters omitted:
+- Test cases where optional 'sort' parameter is not provided. Ensure success (200 OK).
+
+---
+
+# File: 6_convert_tsl_to_integration_tests_3.txt
+
+Boundary Value Analysis:
+- Test parameter values near the boundaries, like 'page = 1' and 'page = 0'.
+
+Class of Equivalence:
+- For 'sort' parameter, classes are {asc}, {desc}, and {not provided}. Ensure coverage of all equivalence classes.

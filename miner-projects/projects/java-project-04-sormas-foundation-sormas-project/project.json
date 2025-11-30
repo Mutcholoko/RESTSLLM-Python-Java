@@ -1,0 +1,15 @@
+{
+  "full_name": "SORMAS-Foundation/SORMAS-Project",
+  "repo_url": "https://github.com/SORMAS-Foundation/SORMAS-Project",
+  "license": "",
+  "stars": 0,
+  "lang": "Java",
+  "openapi_paths": [
+    "sormas-rest/swagger.json"
+  ],
+  "openapi_versions": [
+    "3.x"
+  ],
+  "size_bucket": "large",
+  "domain": "tasks"
+}

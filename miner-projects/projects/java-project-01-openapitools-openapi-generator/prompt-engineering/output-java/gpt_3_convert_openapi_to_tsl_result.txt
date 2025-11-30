@@ -1,0 +1,160 @@
+```yaml
+test_cases:
+  - id: TC001
+    group: Pets
+    name: List Pets When Limit Is Not Provided Returns OK
+    description: Test listing pets without providing the 'limit' query parameter.
+    endpoint: /pets
+    method: GET
+    expected_response:
+      status_code: 200
+      headers:
+        x-next: is string or not present
+      body:
+        type: array
+
+  - id: TC002
+    group: Pets
+    name: List Pets When Limit Is Valid Returns OK
+    description: Test listing pets with a valid 'limit' query parameter.
+    endpoint: /pets
+    method: GET
+    parameters:
+      - name: limit
+        value: 50
+    expected_response:
+      status_code: 200
+      headers:
+        x-next: is string or not present
+      body:
+        type: array
+
+  - id: TC003
+    group: Pets
+    name: List Pets When Limit Is Zero Returns OK
+    description: Test listing pets with 'limit' set to 0.
+    endpoint: /pets
+    method: GET
+    parameters:
+      - name: limit
+        value: 0
+    expected_response:
+      status_code: 200
+      headers:
+        x-next: is string or not present
+      body:
+        type: array
+
+  - id: TC004
+    group: Pets
+    name: List Pets When Limit Is Negative Returns Default Error
+    description: Test listing pets with a negative 'limit' value.
+    endpoint: /pets
+    method: GET
+    parameters:
+      - name: limit
+        value: -5
+    expected_response:
+      status_code: default
+      body:
+        code: is integer
+        message: is string
+
+  - id: TC005
+    group: Pets
+    name: List Pets When Limit Is Above Maximum Returns OK
+    description: Test listing pets with 'limit' set to a value above the maximum (e.g., 101).
+    endpoint: /pets
+    method: GET
+    parameters:
+      - name: limit
+        value: 101
+    expected_response:
+      status_code: 200
+      headers:
+        x-next: is string or not present
+      body:
+        type: array
+
+  - id: TC006
+    group: Pets
+    name: Create Pet Returns Created
+    description: Test creating a new pet using POST.
+    endpoint: /pets
+    method: POST
+    expected_response:
+      status_code: 201
+
+  - id: TC007
+    group: Pets
+    name: Create Pet When Unexpected Error Occurs
+    description: Test creating a pet when an unexpected error is simulated.
+    endpoint: /pets
+    method: POST
+    expected_response:
+      status_code: default
+      body:
+        code: is integer
+        message: is string
+
+  - id: TC008
+    group: Pets
+    name: Get Pet By Id When Valid Id Returns OK
+    description: Test fetching a pet with a valid 'petId'.
+    endpoint: /pets/{petId}
+    method: GET
+    parameters:
+      - name: petId
+        value: 123
+    expected_response:
+      status_code: 200
+      body:
+        id: 123
+        name: is string
+        tag: is string or not present
+
+  - id: TC009
+    group: Pets
+    name: Get Pet By Id When Invalid Id Returns Default Error
+    description: Test fetching a pet with an invalid 'petId' (e.g., non-existent or malformed).
+    endpoint: /pets/{petId}
+    method: GET
+    parameters:
+      - name: petId
+        value: invalid
+    expected_response:
+      status_code: default
+      body:
+        code: is integer
+        message: is string
+
+  - id: TC010
+    group: Pets
+    name: Get Pet By Id When Missing Id Returns Default Error
+    description: Test fetching a pet without providing a 'petId'.
+    endpoint: /pets/{petId}
+    method: GET
+    parameters:
+      - name: petId
+        value: null
+    expected_response:
+      status_code: default
+      body:
+        code: is integer
+        message: is string
+
+  - id: TC011
+    group: Pets
+    name: Get Pet By Id When Id Is Negative Returns Default Error
+    description: Test fetching a pet with a negative 'petId'.
+    endpoint: /pets/{petId}
+    method: GET
+    parameters:
+      - name: petId
+        value: -1
+    expected_response:
+      status_code: default
+      body:
+        code: is integer
+        message: is string
+```

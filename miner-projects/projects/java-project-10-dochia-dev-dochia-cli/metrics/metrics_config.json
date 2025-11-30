@@ -1,0 +1,11 @@
+{
+  "project_dir": "/home/asu/RESTSLLM-Python-Java/miner-projects/projects/java-project-10-dochia-dev-dochia-cli/repo",
+  "build_file": "/home/asu/RESTSLLM-Python-Java/miner-projects/projects/java-project-10-dochia-dev-dochia-cli/repo/pom.xml",
+  "build_system": "maven",
+  "pitest_version": "1.15.0",
+  "target_classes": "com.*",
+  "target_tests": "*Test",
+  "changes_applied": true,
+  "coverage_command": "mvn test",
+  "pitest_command": "mvn org.pitest:pitest-maven:mutationCoverage"
+}

@@ -1,0 +1,243 @@
+### File: 0_system_command.txt
+
+```
+Generate integration tests in Java using REST-assured following the AAA pattern. Convert OpenAPI specifications into Test Specification Language (TSL) using the Category-Partition Method. Focus on high test coverage, boundary value analysis, and equivalence class partitioning.
+```
+
+---
+
+### File: 1_exemple_openapi_to_tsl.txt
+
+```
+OpenAPI:
+  paths:
+    /users:
+      get:
+        summary: List all users
+        responses:
+          '200':
+            description: A list of users
+            content:
+              application/json:
+                schema:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      id:
+                        type: string
+                      name:
+                        type: string
+
+TSL:
+Component: List Users API
+Categories:
+  - Response Code
+    Choices:
+      - Success (200)
+      - Error (Other)
+  - Response Body
+    - Valid Format (success: valid list of users)
+    - Invalid Format (error: empty/null payload or malformed JSON)
+```
+
+---
+
+### File: 2_exemple_tsl_to_integration_tests.txt
+
+```
+TSL:
+Component: List Users API
+Categories:
+  - Response Code
+    Choices:
+      - Success (200)
+      - Error (Other)
+  - Response Body
+    - Valid Format (success: valid list of users)
+    - Invalid Format (error: empty/null payload or malformed JSON)
+
+Generated Tests (Java w/ REST-assured):
+public class ListUsersApiTest {
+
+    @Test
+    void givenValidRequest_whenGetUsers_thenSuccess200AndValidBody() {
+        given()
+            .contentType(ContentType.JSON)
+        .when()
+            .get("/users")
+        .then()
+            .statusCode(200)
+            .body("$.size()", greaterThan(0))
+            .body("id", everyItem(notNullValue()))
+            .body("name", everyItem(notNullValue()));
+    }
+
+    @Test
+    void givenServerError_whenGetUsers_thenErrorResponse() {
+        given()
+            .contentType(ContentType.JSON)
+        .when()
+            .get("/users/server-error")
+        .then()
+            .statusCode(500);
+    }
+}
+```
+
+---
+
+### File: 3_convert_openapi_to_tsl.txt
+
+```
+Input:
+  paths:
+    /products:
+      get:
+        summary: List available products
+        responses:
+          '200':
+            description: A list of products
+            content:
+              application/json:
+                schema:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      id:
+                        type: string
+                      name:
+                        type: string
+                      price:
+                        type: number
+                        format: double
+
+Output:
+Component: List Products API
+Categories:
+  - Response Code
+    Choices:
+      - Success (200)
+      - Error (4XX or 5XX)
+  - Response Body
+    - Valid Format (success: valid list with products {id, name, price})
+    - Invalid Format (error: body empty, null values or malformed data)
+```
+
+---
+
+### File: 4_convert_tsl_to_integration_tests_1.txt
+
+```
+Input:
+Component: List Products API
+Categories:
+  - Response Code
+    Choices:
+      - Success (200)
+      - Error (4XX or 5XX)
+  - Response Body
+    - Valid Format (success: valid list with products {id, name, price})
+    - Invalid Format (error: body empty, null values or malformed data)
+
+Output:
+public class ListProductsApiTest {
+
+    @Test
+    void givenValidRequest_whenGetProducts_thenSuccess200AndValidBody() {
+        given()
+            .contentType(ContentType.JSON)
+        .when()
+            .get("/products")
+        .then()
+            .statusCode(200)
+            .body("$.size()", greaterThan(0))
+            .body("id", everyItem(notNullValue()))
+            .body("name", everyItem(notNullValue()))
+            .body("price", everyItem(greaterThan(0.0)));
+    }
+
+    @Test
+    void givenServerError_whenGetProducts_thenErrorResponse500() {
+        given()
+            .contentType(ContentType.JSON)
+        .when()
+            .get("/products/server-error")
+        .then()
+            .statusCode(500);
+    }
+}
+```
+
+---
+
+### File: 5_convert_tsl_to_integration_tests_2.txt
+
+```
+Input:
+Component: Create Order API
+Categories:
+  - Request Body
+    Choices:
+      - Valid (contains productId, quantity)
+      - Invalid (missing or null productId/quantity)
+  - Response Code
+    - Success (201 Created)
+    - Bad Request (400)
+  - Response Body
+    Choices:
+      - Success Format (valid order details returned)
+      - Error Format (error message indicating validation issue)
+```
+
+---
+
+### File: 6_convert_tsl_to_integration_tests_3.txt
+
+```
+Input:
+Component: Create Order API
+Categories:
+  - Request Body
+    Choices:
+      - Valid (contains productId, quantity)
+      - Invalid (missing or null productId/quantity)
+  - Response Code
+    - Success (201 Created)
+    - Bad Request (400)
+  - Response Body
+    Choices:
+      - Success Format (valid order details returned)
+      - Error Format (error message indicating validation issue)
+
+Output:
+public class CreateOrderApiTest {
+
+    @Test
+    void givenValidRequest_whenCreateOrder_thenCreated201AndValidResponse() {
+        given()
+            .contentType(ContentType.JSON)
+            .body("{ \"productId\": \"12345\", \"quantity\": 2 }")
+        .when()
+            .post("/orders")
+        .then()
+            .statusCode(201)
+            .body("orderId", notNullValue())
+            .body("productId", equalTo("12345"))
+            .body("quantity", equalTo(2));
+    }
+
+    @Test
+    void givenInvalidRequest_whenCreateOrder_thenBadRequest400AndErrorFormat() {
+        given()
+            .contentType(ContentType.JSON)
+            .body("{ \"quantity\": 2 }") // Missing productId
+        .when()
+            .post("/orders")
+        .then()
+            .statusCode(400)
+            .body("error", containsString("productId is required"));
+    }
+}
+```

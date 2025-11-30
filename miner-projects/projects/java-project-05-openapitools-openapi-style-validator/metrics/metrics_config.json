@@ -1,0 +1,11 @@
+{
+  "project_dir": "/home/asu/RESTSLLM-Python-Java/miner-projects/projects/java-project-05-openapitools-openapi-style-validator/repo",
+  "build_file": "/home/asu/RESTSLLM-Python-Java/miner-projects/projects/java-project-05-openapitools-openapi-style-validator/repo/build.gradle",
+  "build_system": "gradle",
+  "pitest_version": "1.15.0",
+  "target_classes": "com.*",
+  "target_tests": "*Test",
+  "changes_applied": true,
+  "coverage_command": "./gradlew test",
+  "pitest_command": "./gradlew pitest"
+}

@@ -1,0 +1,15 @@
+{
+  "full_name": "apache/servicecomb-toolkit",
+  "repo_url": "https://github.com/apache/servicecomb-toolkit",
+  "license": "",
+  "stars": 0,
+  "lang": "Java",
+  "openapi_paths": [
+    "cli/src/test/resources/swagger.yaml"
+  ],
+  "openapi_versions": [
+    "2.0"
+  ],
+  "size_bucket": "large",
+  "domain": "tasks"
+}

@@ -1,0 +1,15 @@
+{
+  "full_name": "isa-group/RESTest",
+  "repo_url": "https://github.com/isa-group/RESTest",
+  "license": "",
+  "stars": 0,
+  "lang": "Java",
+  "openapi_paths": [
+    "src/main/resources/Examples/Ex4_ARTestGeneration/swagger.yaml"
+  ],
+  "openapi_versions": [
+    "2.0"
+  ],
+  "size_bucket": "medium",
+  "domain": "ecommerce"
+}

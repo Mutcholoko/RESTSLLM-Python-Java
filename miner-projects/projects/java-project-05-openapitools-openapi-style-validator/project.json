@@ -1,0 +1,15 @@
+{
+  "full_name": "OpenAPITools/openapi-style-validator",
+  "repo_url": "https://github.com/OpenAPITools/openapi-style-validator",
+  "license": "",
+  "stars": 0,
+  "lang": "Java",
+  "openapi_paths": [
+    "specs/split/swagger.yaml"
+  ],
+  "openapi_versions": [
+    "2.0"
+  ],
+  "size_bucket": "large",
+  "domain": "tasks"
+}

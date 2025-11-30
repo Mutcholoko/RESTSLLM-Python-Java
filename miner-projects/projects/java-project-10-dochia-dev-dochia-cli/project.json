@@ -1,0 +1,15 @@
+{
+  "full_name": "dochia-dev/dochia-cli",
+  "repo_url": "https://github.com/dochia-dev/dochia-cli",
+  "license": "",
+  "stars": 0,
+  "lang": "Java",
+  "openapi_paths": [
+    "src/test/resources/openapi.yml"
+  ],
+  "openapi_versions": [
+    "3.x"
+  ],
+  "size_bucket": "large",
+  "domain": "ecommerce"
+}

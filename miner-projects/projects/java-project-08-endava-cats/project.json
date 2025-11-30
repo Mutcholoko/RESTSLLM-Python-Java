@@ -1,0 +1,15 @@
+{
+  "full_name": "Endava/cats",
+  "repo_url": "https://github.com/Endava/cats",
+  "license": "",
+  "stars": 0,
+  "lang": "Java",
+  "openapi_paths": [
+    "src/test/resources/openapi.yml"
+  ],
+  "openapi_versions": [
+    "3.x"
+  ],
+  "size_bucket": "large",
+  "domain": "ecommerce"
+}

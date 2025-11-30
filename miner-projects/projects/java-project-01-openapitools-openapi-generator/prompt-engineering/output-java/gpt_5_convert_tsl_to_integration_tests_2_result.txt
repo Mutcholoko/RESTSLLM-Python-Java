@@ -1,0 +1,200 @@
+```java
+package com.example.integrationtests;
+
+import io.restassured.RestAssured;
+import io.restassured.response.Response;
+import org.junit.jupiter.api.Test;
+import static org.hamcrest.Matchers.*;
+import static org.junit.jupiter.api.Assertions.*;
+
+class PetsIntegrationTests {
+
+    @Test
+    void TC001_ListPets_WhenLimitIsNotProvided_ReturnsOK() {
+        // Act
+        Response response = RestAssured
+            .given()
+            .get("/pets");
+
+        // Assert
+        response.then().statusCode(200);
+        assertThat(response.jsonPath().getList("$"), notNullValue());
+        String nextPageLink = response.header("x-next");
+        if (nextPageLink != null) {
+            assertThat(nextPageLink, not(emptyOrNullString()));
+        }
+    }
+
+    @Test
+    void TC002_ListPets_WhenLimitIsValid_ReturnsOK() {
+        // Arrange
+        int limit = 50;
+
+        // Act
+        Response response = RestAssured
+            .given()
+            .queryParam("limit", limit)
+            .get("/pets");
+
+        // Assert
+        response.then().statusCode(200);
+        assertThat(response.jsonPath().getList("$"), notNullValue());
+        String nextPageLink = response.header("x-next");
+        if (nextPageLink != null) {
+            assertThat(nextPageLink, not(emptyOrNullString()));
+        }
+    }
+
+    @Test
+    void TC003_ListPets_WhenLimitIsZero_ReturnsOK() {
+        // Arrange
+        int limit = 0;
+
+        // Act
+        Response response = RestAssured
+            .given()
+            .queryParam("limit", limit)
+            .get("/pets");
+
+        // Assert
+        response.then().statusCode(200);
+        assertThat(response.jsonPath().getList("$"), notNullValue());
+        String nextPageLink = response.header("x-next");
+        if (nextPageLink != null) {
+            assertThat(nextPageLink, not(emptyOrNullString()));
+        }
+    }
+
+    @Test
+    void TC004_ListPets_WhenLimitIsNegative_ReturnsDefaultError() {
+        // Arrange
+        int limit = -5;
+
+        // Act
+        Response response = RestAssured
+            .given()
+            .queryParam("limit", limit)
+            .get("/pets");
+
+        // Assert
+        response.then().statusCode(not(200));
+        assertThat(response.jsonPath().getInt("code"), notNullValue());
+        assertThat(response.jsonPath().getString("message"), not(emptyOrNullString()));
+    }
+
+    @Test
+    void TC005_ListPets_WhenLimitIsAboveMaximum_ReturnsOK() {
+        // Arrange
+        int limit = 101;
+
+        // Act
+        Response response = RestAssured
+            .given()
+            .queryParam("limit", limit)
+            .get("/pets");
+
+        // Assert
+        response.then().statusCode(200);
+        assertThat(response.jsonPath().getList("$"), notNullValue());
+        String nextPageLink = response.header("x-next");
+        if (nextPageLink != null) {
+            assertThat(nextPageLink, not(emptyOrNullString()));
+        }
+    }
+
+    @Test
+    void TC006_CreatePet_ReturnsCreated() {
+        // Act
+        Response response = RestAssured
+            .given()
+            .contentType("application/json")
+            .body("{ \"name\": \"Fido\", \"tag\": \"Dog\" }")
+            .post("/pets");
+
+        // Assert
+        response.then().statusCode(201);
+    }
+
+    @Test
+    void TC007_CreatePet_WhenUnexpectedErrorOccurs_ReturnsDefaultError() {
+        // This test assumes handling unknown errors in the backend. In real scenarios, intentionally trigger server errors if possible.
+
+        // Act
+        Response response = RestAssured
+            .given()
+            .contentType("application/json")
+            .post("/pets");
+
+        // Assert
+        response.then().statusCode(not(201));
+        assertThat(response.jsonPath().getInt("code"), notNullValue());
+        assertThat(response.jsonPath().getString("message"), not(emptyOrNullString()));
+    }
+
+    @Test
+    void TC008_GetPetById_WhenValidId_ReturnsOK() {
+        // Arrange
+        Response createResponse = RestAssured
+            .given()
+            .contentType("application/json")
+            .body("{ \"name\": \"Buddy\", \"tag\": \"Dog\" }")
+            .post("/pets");
+        int petId = createResponse.jsonPath().getInt("id");
+
+        // Act
+        Response response = RestAssured
+            .given()
+            .get("/pets/" + petId);
+
+        // Assert
+        response.then().statusCode(200);
+        assertThat(response.jsonPath().getInt("id"), equalTo(petId));
+        assertThat(response.jsonPath().getString("name"), equalTo("Buddy"));
+        assertThat(response.jsonPath().getString("tag"), equalTo("Dog"));
+    }
+
+    @Test
+    void TC009_GetPetById_WhenInvalidId_ReturnsDefaultError() {
+        // Act
+        Response response = RestAssured
+            .given()
+            .get("/pets/999999"); // ID that doesn't exist
+
+        // Assert
+        response.then().statusCode(not(200));
+        assertThat(response.jsonPath().getInt("code"), notNullValue());
+        assertThat(response.jsonPath().getString("message"), not(emptyOrNullString()));
+    }
+
+    @Test
+    void TC010_GetPetById_WhenMissingId_ReturnsDefaultError() {
+        // This situation assumes backend behavior for missing ID handling.
+
+        // Act
+        Response response = RestAssured
+            .given()
+            .get("/pets/");
+
+        // Assert
+        response.then().statusCode(not(200));
+        assertThat(response.jsonPath().getInt("code"), notNullValue());
+        assertThat(response.jsonPath().getString("message"), not(emptyOrNullString()));
+    }
+
+    @Test
+    void TC011_GetPetById_WhenIdIsNegative_ReturnsDefaultError() {
+        // Arrange
+        String negativePetId = "-1";
+
+        // Act
+        Response response = RestAssured
+            .given()
+            .get("/pets/" + negativePetId);
+
+        // Assert
+        response.then().statusCode(not(200));
+        assertThat(response.jsonPath().getInt("code"), notNullValue());
+        assertThat(response.jsonPath().getString("message"), not(emptyOrNullString()));
+    }
+}
+```

@@ -32,7 +32,7 @@ import subprocess
 import sys
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Dict, List, Mapping, Optional, Sequence
+from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence
 
 import math
 import time
@@ -117,8 +117,15 @@ DEFAULT_PROMPTS_DIR = REPO_ROOT / "general-files" / "default-prompts"
 MAX_OPENAPI_PROMPT_CHARS = 60000
 SETUP_METRICS_SCRIPT = Path(__file__).resolve().parent / "setup_java_metrics.py"
 MAX_PROMPT_TOKENS = 30000
+MIN_PROMPT_TOKEN_BUDGET = 2000
+TOKEN_LIMIT_REDUCTION_RATIO = 0.85
+TOKEN_LIMIT_SAFETY_MARGIN = 1000
+MAX_TOKEN_LIMIT_ADJUSTMENTS = 3
 APPROX_CHARS_PER_TOKEN = 4
 TEST_NAME_METADATA_FILE = "generated_tests.json"
+TOKEN_LIMIT_REGEX = re.compile(
+    r"Limit\s+(?P<limit>\d+)[^0-9]+Requested\s+(?P<requested>\d+)", re.IGNORECASE | re.DOTALL
+)
 
 LANGUAGE_CONFIGS: List[LanguagePromptConfig] = [
     LanguagePromptConfig(
@@ -470,6 +477,25 @@ def trim_text_to_token_budget(
     return truncated, True, original_tokens, final_tokens
 
 
+def compute_reduced_token_budget(
+    current_budget: int,
+    limit_tokens: int,
+    requested_tokens: int,
+) -> int:
+    """
+    Calcula um novo limite de tokens mais conservador baseado no erro retornado pelo LLM.
+    """
+
+    safe_target = min(limit_tokens, requested_tokens) - TOKEN_LIMIT_SAFETY_MARGIN
+    safe_target = max(safe_target, MIN_PROMPT_TOKEN_BUDGET)
+    reduced = int(safe_target * TOKEN_LIMIT_REDUCTION_RATIO)
+    reduced = min(reduced, current_budget - TOKEN_LIMIT_SAFETY_MARGIN)
+    reduced = max(reduced, MIN_PROMPT_TOKEN_BUDGET)
+    if reduced >= current_budget:
+        reduced = max(current_budget - TOKEN_LIMIT_SAFETY_MARGIN, MIN_PROMPT_TOKEN_BUDGET)
+    return reduced
+
+
 def smart_trim_openapi_block(text: str, max_chars: int) -> Optional[str]:
     """
     Tenta reduzir apenas o bloco OpenAPI (```yaml/```json) para caber no limite.
@@ -543,28 +569,38 @@ def write_prompt_packages(
     layout_paths: Dict[str, Path],
     record: ProjectRecord,
     language_configs: Sequence[LanguagePromptConfig],
-) -> None:
+    *,
+    token_budget_overrides: Optional[Mapping[str, int]] = None,
+    force_rewrite: bool = False,
+    payload: Optional[OpenAPIPayload] = None,
+) -> OpenAPIPayload:
     repo_dir = layout_paths["repo"]
-    payload = load_openapi_payload(record, repo_dir)
-    groups = payload.tags or ["default"]
-    if payload.sources:
-        print(f"[INFO] OpenAPI carregado de: {', '.join(payload.sources)}")
+    payload_obj = payload or load_openapi_payload(record, repo_dir)
+    groups = payload_obj.tags or ["default"]
+    if payload_obj.sources:
+        print(f"[INFO] OpenAPI carregado de: {', '.join(payload_obj.sources)}")
     else:
         print("[WARN] Nenhuma fonte OpenAPI disponível; prompts terão mensagem de aviso.")
     print(f"[INFO] Tags detectadas para prompts: {', '.join(groups)}")
+
+    overrides = token_budget_overrides or {}
 
     for cfg in language_configs:
         prompts_dir = layout_paths[cfg.prompt_key]
         created = materialize_language_prompts(
             prompts_dir=prompts_dir,
             language_cfg=cfg,
-            payload=payload,
+            payload=payload_obj,
             groups=groups,
+            token_budget=overrides.get(cfg.slug),
+            force_rewrite=force_rewrite,
         )
         if created:
             print(f"[INFO] Criados {len(created)} prompts para {cfg.display_label} em {prompts_dir}")
         else:
             print(f"[INFO] Prompts para {cfg.display_label} já existiam em {prompts_dir}, nada a fazer.")
+
+    return payload_obj
 
 
 def materialize_language_prompts(
@@ -572,6 +608,8 @@ def materialize_language_prompts(
     language_cfg: LanguagePromptConfig,
     payload: OpenAPIPayload,
     groups: Sequence[str],
+    token_budget: Optional[int] = None,
+    force_rewrite: bool = False,
 ) -> List[Path]:
     ensure_dir(prompts_dir)
     if not DEFAULT_PROMPTS_DIR.exists():
@@ -585,7 +623,7 @@ def materialize_language_prompts(
 
         destination = prompts_dir / template_path.name
         force_overwrite = template_path.name.startswith("3_")
-        if destination.exists() and not force_overwrite:
+        if destination.exists() and not (force_overwrite or force_rewrite):
             continue
 
         raw = template_path.read_text(encoding="utf-8")
@@ -596,7 +634,10 @@ def materialize_language_prompts(
             payload=payload,
             groups=list(groups),
         )
-        processed, truncated, original_tokens, final_tokens = trim_text_to_token_budget(processed)
+        budget = token_budget or MAX_PROMPT_TOKENS
+        processed, truncated, original_tokens, final_tokens = trim_text_to_token_budget(
+            processed, max_tokens=budget
+        )
         if truncated:
             print(
                 f"[WARN] Prompt {template_path.name} excedeu ~{original_tokens} tokens. "
@@ -700,6 +741,7 @@ def run_llm_processor(
     max_retries: int,
     retry_wait: float,
     enable_retry: bool,
+    token_limit_handler: Optional[Callable[[int, int], bool]] = None,
 ) -> None:
     attempt = 0
 
@@ -731,6 +773,17 @@ def run_llm_processor(
             stdout = exc.stdout or ""
             stderr = exc.stderr or ""
             combined = f"{stdout}\n{stderr}".strip()
+            if token_limit_handler:
+                token_match = TOKEN_LIMIT_REGEX.search(combined)
+                is_token_error = "429" in combined
+                if token_match and is_token_error:
+                    limit_tokens = int(token_match.group("limit"))
+                    requested_tokens = int(token_match.group("requested"))
+                    should_retry = token_limit_handler(limit_tokens, requested_tokens)
+                    if should_retry:
+                        if attempt > 0:
+                            attempt -= 1
+                        continue
             rate_limited = "rate limit" in combined.lower() or "429" in combined
 
             if not enable_retry or attempt > max_retries or not rate_limited:
@@ -1041,24 +1094,78 @@ def process_projects(
         layout = prepare_project_layout(projects_root, idx, record)
 
         clone_repository(record, layout["repo"], args.dry_run or args.skip_clone)
-        write_prompt_packages(layout, record, language_configs)
+        payload_cache = write_prompt_packages(layout, record, language_configs)
+        token_budget_overrides: Dict[str, int] = {}
+        token_adjustments: Dict[str, int] = {}
 
         build = detect_build_system(layout["repo"])
         print(f"[INFO] Build system detectado: {build}")
 
+        def build_token_limit_handler(language_cfg: LanguagePromptConfig):
+            def handler(limit_tokens: int, requested_tokens: int) -> bool:
+                adjustments = token_adjustments.get(language_cfg.slug, 0)
+                if adjustments >= MAX_TOKEN_LIMIT_ADJUSTMENTS:
+                    print(
+                        f"[WARN] Limite máximo de ajustes de tokens atingido para {language_cfg.display_label}."
+                    )
+                    return False
+
+                current_budget = token_budget_overrides.get(language_cfg.slug, MAX_PROMPT_TOKENS)
+                if current_budget <= MIN_PROMPT_TOKEN_BUDGET:
+                    print(
+                        f"[WARN] Orçamento de tokens mínimo alcançado para {language_cfg.display_label}; não é possível reduzir mais."
+                    )
+                    return False
+
+                new_budget = compute_reduced_token_budget(
+                    current_budget=current_budget,
+                    limit_tokens=limit_tokens,
+                    requested_tokens=requested_tokens,
+                )
+                if new_budget < MIN_PROMPT_TOKEN_BUDGET:
+                    print(
+                        f"[WARN] Novo orçamento calculado ({new_budget}) ficaria abaixo do mínimo permitido para {language_cfg.display_label}."
+                    )
+                    return False
+
+                token_adjustments[language_cfg.slug] = adjustments + 1
+                token_budget_overrides[language_cfg.slug] = new_budget
+                print(
+                    f"[INFO] Reduzindo limite de tokens para {language_cfg.display_label}: {current_budget} -> {new_budget} (limit {limit_tokens}, requested {requested_tokens})."
+                )
+                write_prompt_packages(
+                    layout_paths=layout,
+                    record=record,
+                    language_configs=[language_cfg],
+                    token_budget_overrides={language_cfg.slug: new_budget},
+                    force_rewrite=True,
+                    payload=payload_cache,
+                )
+                return True
+
+            return handler
+
         if args.run_llm:
             for cfg in language_configs:
                 print(f"[INFO] Executando llm-processor para {cfg.display_label} ({record.full_name})")
-                run_llm_processor(
-                    llm_processor_dir=llm_dir,
-                    prompts_dir=layout[cfg.prompt_key],
-                    output_dir=layout[cfg.output_key],
-                    llm=args.llm,
-                    dry_run=args.dry_run,
-                    max_retries=args.llm_retries,
-                    retry_wait=args.llm_retry_wait,
-                    enable_retry=not args.no_llm_retry,
-                )
+                try:
+                    run_llm_processor(
+                        llm_processor_dir=llm_dir,
+                        prompts_dir=layout[cfg.prompt_key],
+                        output_dir=layout[cfg.output_key],
+                        llm=args.llm,
+                        token_limit_handler=build_token_limit_handler(cfg),
+                        dry_run=args.dry_run,
+                        max_retries=args.llm_retries,
+                        retry_wait=args.llm_retry_wait,
+                        enable_retry=not args.no_llm_retry,
+                    )
+                except Exception as exc:
+                    print(
+                        f"[WARN] Falha ao executar llm-processor para {cfg.display_label} ({record.full_name}): {exc}"
+                    )
+                    print("[INFO] Prosseguindo com o pipeline mesmo após erro no LLM.")
+                    continue
 
         java_conversion_input = {"java_tests": []}
         if not args.skip_copy_tests:

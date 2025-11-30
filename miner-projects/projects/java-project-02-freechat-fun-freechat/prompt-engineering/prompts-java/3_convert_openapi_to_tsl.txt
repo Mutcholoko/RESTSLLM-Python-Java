@@ -1,0 +1,2720 @@
+Dado o exemplo que lhe passei de como converter uma especificação OpenApi para TSL, preciso que você me forneça o TSL em yml da seguinte especificação OpenApi:
+Importante ressaltar a importância e necessidade de gerar o maior número de cenários de teste possível visando o aumento máximo de cobertura. 
+Você deve gerar todos os casos, sem retornar uma resposta me solicitando para complementar algo.
+
+```json
+openapi: 3.1.0
+info:
+  description: "# FreeChat: Create Friends for Yourself with AI\n\nEnglish | [中文版\
+    ](https://github.com/freechat-fun/freechat/blob/main/README.zh-CN.md)\n\n## Introduction\n\
+    Welcome! FreeChat aims to build a cloud-native, robust, and quickly commercializable\
+    \ enterprise-level AI virtual character platform.\n\nIt also serves as a prompt\
+    \ engineering platform.\n\nIt is recommended to run [Ollama](https://ollama.com/)\
+    \ + FreeChat locally to test your models. See the instructions below for [running\
+    \ locally](#running-locally)\n\n## Features\n- Primarily uses Java and emphasizes\
+    \ **security, robustness, scalability, traceability, and maintainability**.\n\
+    - Boasts **account systems and permission management**, supporting OAuth2 authentication.\
+    \ Introduces the \"organization\" concept and related permission constraint functions.\n\
+    - Extensively employs distributed technologies and caching to support **high concurrency**\
+    \ access.\n- Provides flexible character customization options, supports direct\
+    \ intervention in prompts, and supports **configuring multiple backends for each\
+    \ character**.\n- **Offers a comprehensive range of Open APIs**, with [more than\
+    \ 180 methods](https://freechat.fun/w/docs) and provides java/python/typescript\
+    \ SDKs. These methods enable easy construction of systems for end-users.\n- Supports\
+    \ setting **RAG** (Retrieval Augmented Generation) for characters.\n- Supports\
+    \ **long-term memory, preset memory** for characters.\n- Supports characters evoking\
+    \ **proactive chat**.\n- Supports characters replies with **mixed text and image\
+    \ information**.\n- Supports setting **quota limits** for characters.\n- Supports\
+    \ characters **importing and exporting**.\n- Supports **character-to-character\
+    \ chats**.\n- Supports **character voices**.\n- Supports individual **debugging\
+    \ and sharing prompts**.\n\n## Snapshots\n### On PC\n#### Home Page\n![Home Page\
+    \ Snapshot](https://freechat.fun/img/snapshot_w1.jpg)\n#### Development View\n\
+    ![Development View Snapshot](https://freechat.fun/img/snapshot_w2.jpg)\n#### Chat\
+    \ View\n![Chat View Snapshot](https://freechat.fun/img/snapshot_w3.jpg)\n\n###\
+    \ On Mobile\n![Chat Snapshot 1](https://freechat.fun/img/snapshot_m1.jpg) ![Chat\
+    \ Snapshot 2](https://freechat.fun/img/snapshot_m2.jpg)<br />\n![Chat Snapshot\
+    \ 3](https://freechat.fun/img/snapshot_m3.jpg) ![Chat Snapshot 4](https://freechat.fun/img/snapshot_m4.jpg)\n\
+    \n## Character Design\n```mermaid\nflowchart TD\n    A(Character) --> B(Profile)\n\
+    \    A --> C(Knowledge/RAG)\n    A --> D(Album)\n    A --> E(Backend-1)\n    A\
+    \ --> F(Backend-n...)\n    E --> G(Message Window)\n    E --> H(Long Term Memory\
+    \ Settings)\n    E --> I(Quota Limit)\n    E --> J(Chat/Greeting Prompt Tasks)\n\
+    \    E --> P(Album/TTS Tools)\n    E --> L(Moderation Settings)\n    J --> M(Model\
+    \ & Parameters)\n    J --> N(API Keys)\n    J --> O(Prompt Reference)\n    O -->\
+    \ R(Template)\n    O --> S(Variables)\n    O --> T(Version)\n    O --> U(...)\n\
+    \    style L stroke-dasharray: 5, 5\n```\n\nAfter setting up an unified persona\
+    \ and knowledge for a character, different backends can be configured. For example,\
+    \ different model may be adopted for different users based on cost considerations.\n\
+    \n## How to Play\n### Online Website\nYou can visit [freechat.fun](https://freechat.fun)\
+    \ to experience FreeChat. Share your designed AI character!\n\n### Running in\
+    \ a Kubernetes Cluster\nFreeChat is dedicated to the principles of cloud-native\
+    \ design. If you have a Kubernetes cluster, you can deploy FreeChat to your environment\
+    \ by following these steps:\n\n1. Put the Kubernetes configuration file in the\
+    \ `configs/helm/` directory, named `kube-private.conf`.\n2. Place the Helm configuration\
+    \ file in the same directory, named `values-private.yaml`. Make sure to reference\
+    \ the default `values.yaml` and customize the variables as needed.\n3. Switch\
+    \ to the `scripts/` directory.\n4. If needed, run `install-in.sh` to deploy `ingress-nginx`\
+    \ on the Kubernetes cluster.\n5. If needed, run `install-cm.sh` to deploy `cert-manager`\
+    \ on the Kubernetes cluster, which automatically issues certificates for domains\
+    \ specified in `ingress.hosts`.\n6. Run `install.sh` script to install FreeChat\
+    \ and its dependencies.\n7. FreeChat aims to provide Open API services. If you\
+    \ like the interactive experience of [freechat.fun](https://freechat.fun), run\
+    \ `install-web.sh` to deploy the front-end application.\n8. Run `restart.sh` to\
+    \ restart the service.\n9. If you modified any Helm configuration files, use `upgrade.sh`\
+    \ to update the corresponding Kubernetes resources.\n10. To remove specific resources,\
+    \ run the `uninstall*.sh` script corresponding to the resource you want to uninstall.\n\
+    \nAs a cloud-native application, the services FreeChat relies on are obtained\
+    \ and deployed to your cluster through the helm repository.\n\nIf you prefer cloud\
+    \ services with SLA (Service Level Agreement) guarantees, simply make the relevant\
+    \ settings in `configs/helm/values-private.yaml`:\n```yaml
+# [Swagger truncado automaticamente para caber no limite]
+```mermaid\nflowchart TD\n    A(Character) --> B(Profile)\n\
+    \    A --> C(Knowledge/RAG)\n    A --> D(Album)\n    A --> E(Backend-1)\n    A\
+    \ --> F(Backend-n...)\n    E --> G(Message Window)\n    E --> H(Long Term Memory\
+    \ Settings)\n    E --> I(Quota Limit)\n    E --> J(Chat/Greeting Prompt Tasks)\n\
+    \    E --> P(Album/TTS Tools)\n    E --> L(Moderation Settings)\n    J --> M(Model\
+    \ & Parameters)\n    J --> N(API Keys)\n    J --> O(Prompt Reference)\n    O -->\
+    \ R(Template)\n    O --> S(Variables)\n    O --> T(Version)\n    O --> U(...)\n\
+    \    style L stroke-dasharray: 5, 5\n```\n\nAfter setting up an unified persona\
+    \ and knowledge for a character, different backends can be configured. For example,\
+    \ different model may be adopted for different users based on cost considerations.\n\
+    \n## How to Play\n### Online Website\nYou can visit [freechat.fun](https://freechat.fun)\
+    \ to experience FreeChat. Share your designed AI character!\n\n### Running in\
+    \ a Kubernetes Cluster\nFreeChat is dedicated to the principles of cloud-native\
+    \ design. If you have a Kubernetes cluster, you can deploy FreeChat to your environment\
+    \ by following these steps:\n\n1. Put the Kubernetes configuration file in the\
+    \ `configs/helm/` directory, named `kube-private.conf`.\n2. Place the Helm configuration\
+    \ file in the same directory, named `values-private.yaml`. Make sure to reference\
+    \ the default `values.yaml` and customize the variables as needed.\n3. Switch\
+    \ to the `scripts/` directory.\n4. If needed, run `install-in.sh` to deploy `ingress-nginx`\
+    \ on the Kubernetes cluster.\n5. If needed, run `install-cm.sh` to deploy `cert-manager`\
+    \ on the Kubernetes cluster, which automatically issues certificates for domains\
+    \ specified in `ingress.hosts`.\n6. Run `install.sh` script to install FreeChat\
+    \ and its dependencies.\n7. FreeChat aims to provide Open API services. If you\
+    \ like the interactive experience of [freechat.fun](https://freechat.fun), run\
+    \ `install-web.sh` to deploy the front-end application.\n8. Run `restart.sh` to\
+    \ restart the service.\n9. If you modified any Helm configuration files, use `upgrade.sh`\
+    \ to update the corresponding Kubernetes resources.\n10. To remove specific resources,\
+    \ run the `uninstall*.sh` script corresponding to the resource you want to uninstall.\n\
+    \nAs a cloud-native application, the services FreeChat relies on are obtained\
+    \ and deployed to your cluster through the helm repository.\n\nIf you prefer cloud\
+    \ services with SLA (Service Level Agreement) guarantees, simply make the relevant\
+    \ settings in `configs/helm/values-private.yaml`:\n```yaml\nmysql:\n  enabled:\
+    \ false\n  url: <your mysql url>\n  auth:\n    rootPassword: <your mysql root\
+    \ password>\n    username: <your mysql username>\n    password: <your mysql password\
+    \ for the username>\n\nredis:\n  enabled: false\n  url: <your redis url>\n  auth:\n\
+    \    password: <your redis password>\n\n\nmilvus:\n  enabled: false\n  url: <your\
+    \ milvus url>\n  milvus:\n    auth:\n      token: <your milvus api-key>\n```\n\
+    \nWith this, FreeChat will not automatically install these services, but rather\
+    \ use the configuration information to connect directly.\n\nIf your Kubernetes\
+    \ cluster does not have a standalone monitoring system, you can enable the following\
+    \ switch. This will install Prometheus and Grafana services in the same namespace,\
+    \ dedicated to monitoring the status of the services under the FreeChat application:\n\
+    ```yaml\nprometheus:\n  enabled: true\ngrafana:\n  enabled: true\n```\n\n### Running\
+    \ Locally\nYou can also run FreeChat locally. Currently supported on MacOS and\
+    \ Linux (although only tested on MacOS). You need to install the Docker toolset\
+    \ and have a network that can access [Docker Hub](https://hub.docker.com/).\n\n\
+    Once ready, enter the `scripts/` directory and run `local-run.sh`, which will\
+    \ download and run the necessary docker containers. After a successful startup,\
+    \ you can access `http://localhost` via a browser to see the locally running freechat.fun.\
+    \ The built-in administrator username and password are \"admin:freechat\". Use\
+    \ `local-run.sh --help` to view the supported options of the script. Good luck!\n\
+    \n### Running in an IDE\nTo run FreeChat in an IDE, you need to start all dependent\
+    \ services first but do not need to run the container for the FreeChat application\
+    \ itself. You can execute the `scripts/local-deps.sh` script to start services\
+    \ like `MySQL`, `Redis`, `Milvus`, etc., locally. Once done, open and debug `freechat-start/src/main/java/fun/freechat/Application.java`。\
+    Make sure you have set the following startup VM options:\n```shell\n-Dspring.config.location=classpath:/application.yml\
+    \ \\\n-DAPP_HOME=local-data/freechat \\\n-Dspring.profiles.active=local\n```\n\
+    \n### Use SDK\n#### Java\n- **Dependency**\n```xml\n<dependency>\n  <groupId>fun.freechat</groupId>\n\
+    \  <artifactId>freechat-sdk</artifactId>\n  <version>${freechat-sdk.version}</version>\n\
+    </dependency>\n```\n\n- **Example**\n```java\nimport fun.freechat.client.ApiClient;\n\
+    import fun.freechat.client.ApiException;\nimport fun.freechat.client.Configuration;\n\
+    import fun.freechat.client.api.AccountApi;\nimport fun.freechat.client.auth.ApiKeyAuth;\n\
+    import fun.freechat.client.model.UserDetailsDTO;\n\npublic class AccountClientExample\
+    \ {\n    public static void main(String[] args) {\n        ApiClient defaultClient\
+    \ = Configuration.getDefaultApiClient();\n        defaultClient.setBasePath(\"\
+    https://freechat.fun\");\n        \n        // Configure HTTP bearer authorization:\
+    \ bearerAuth\n        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication(\"\
+    bearerAuth\");\n        bearerAuth.setBearerToken(\"FREECHAT_TOKEN\");\n\n   \
+    \     AccountApi apiInstance = new AccountApi(defaultClient);\n        try {\n\
+    \            UserDetailsDTO result = apiInstance.getUserDetails();\n         \
+    \   System.out.println(result);\n        } catch (ApiException e) {\n        \
+    \    e.printStackTrace();\n        }\n    }\n}\n```\n\n#### Python\n- **Installation**\n\
+    ```shell\npip install freechat-sdk\n```\n\n- **Example**\n```python\nimport freechat_sdk\n\
+    from freechat_sdk.rest import ApiException\nfrom pprint import pprint\n\n# Defining\
+    \ the host is optional and defaults to https://freechat.fun\n# See configuration.py\
+    \ for a list of all supported configuration parameters.\nconfiguration = freechat_sdk.Configuration(\n\
+    \    host = \"https://freechat.fun\"\n)\n\n# Configure Bearer authorization: bearerAuth\n\
+    configuration = freechat_sdk.Configuration(\n    access_token = os.environ[\"\
+    FREECHAT_TOKEN\"]\n)\n\n# Enter a context with an instance of the API client\n\
+    with freechat_sdk.ApiClient(configuration) as api_client:\n    # Create an instance\
+    \ of the API class\n    api_instance = freechat_sdk.AccountApi(api_client)\n\n\
+    \    try:\n        details = api_instance.get_user_details()\n        pprint(details)\n\
+    \    except ApiException as e:\n        print(\"Exception when calling AccountClient->get_user_details:\
+    \ %s\\n\" % e)\n```\n\n#### TypeScript\n- **Installation**\n```shell\nnpm install\
+    \ freechat-sdk --save\n```\n\n- **Example**\n\nRefer to [FreeChatApiContext.tsx](https://github.com/freechat-fun/freechat/blob/main/freechat-web/src/contexts/FreeChatApiProvider.tsx)\n\
+    \n## System Dependencies\n| | Projects\n| ---- | ----\n| Application Framework\
+    \ | [Spring Boot](https://spring.io/projects/spring-boot/)\n| LLM Framework |\
+    \ [LangChain4j](https://docs.langchain4j.dev/)\n| Model Providers | [Ollama](https://ollama.com/),\
+    \ [OpenAI](https://platform.openai.com/), [Azure OpenAI](https://oai.azure.com/),\
+    \ [DashScope(Alibaba)](https://dashscope.aliyun.com/)\n| Database Systems | [MySQL](https://www.mysql.com/),\
+    \ [Redis](https://redis.io/), [Milvus](https://milvus.io/)\n| Monitoring & Alerting\
+    \ | [Kube State Metrics](https://kubernetes.io/docs/concepts/cluster-administration/kube-state-metrics/),\
+    \ [Prometheus](https://prometheus.io/), [Promtail](https://grafana.com/docs/loki/latest/send-data/promtail/),\
+    \ [Loki](https://grafana.com/oss/loki/), [Grafana](https://grafana.com/)\n| OpenAPI\
+    \ Tools | [Springdoc-openapi](https://springdoc.org/), [OpenAPI Generator](https://github.com/OpenAPITools/openapi-generator),\
+    \ [OpenAPI Explorer](https://github.com/Authress-Engineering/openapi-explorer)\n\
+    \n## Collaboration\n### Application Integration\nThe FreeChat system is entirely\
+    \ oriented towards Open APIs. The site [freechat.fun](https://freechat.fun) is\
+    \ developed using its TypeScript SDK and hardly depends on private interfaces.\
+    \ You can use these online interfaces to develop your own applications or sites,\
+    \ making them fit your preferences. Currently, the online FreeChat service is\
+    \ completely free and there are no current plans for charging.\n\n### Model Integration\n\
+    FreeChat aims to explore AI virtual character technology with anthropomorphic\
+    \ characteristics. If you are researching this area and hope FreeChat supports\
+    \ your model, please contact us. We look forward to AI technology helping people\
+    \ create their own \"soul mates\" in the future.\n"
+  title: FreeChat OpenAPI Definition
+  version: 2.6.0
+servers:
+- url: http://127.0.0.1:8080/
+security:
+- bearerAuth: []
+tags:
+- description: "Application metadata, viewable only by super administrators."
+  name: App Meta (for admin)
+- description: "System encryption service, callable only by super administrators."
+  name: Encryption Manager (for admin)
+- description: "Manage tags, callable only by super administrators and business administrators."
+  name: "Tag Manager (for biz, admin)"
+- description: "Application configuration information, viewable only by super administrators."
+  name: App Config (for admin)
+- description: "Manage users, callable only by super administrators."
+  name: Account Manager (for admin)
+paths:
+  /api/v2/rag/task/{taskId}:
+    delete:
+      description: Delete a RAG task.
+      operationId: deleteRagTask
+      parameters:
+      - description: The taskId to be deleted
+        explode: false
+        in: path
+        name: taskId
+        required: true
+        schema:
+          format: int64
+          type: integer
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: boolean
+          description: OK
+      summary: Delete RAG Task
+      tags:
+      - Rag
+      x-accepts:
+      - application/json
+    get:
+      description: Get the RAG task details.
+      operationId: getRagTask
+      parameters:
+      - description: The taskId to be queried
+        explode: false
+        in: path
+        name: taskId
+        required: true
+        schema:
+          format: int64
+          type: integer
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RagTaskDetailsDTO'
+          description: OK
+      summary: Get RAG Task
+      tags:
+      - Rag
+      x-accepts:
+      - application/json
+    put:
+      description: Update a RAG task.
+      operationId: updateRagTask
+      parameters:
+      - description: The taskId to be updated
+        explode: false
+        in: path
+        name: taskId
+        required: true
+        schema:
+          format: int64
+          type: integer
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RagTaskDTO'
+        description: The prompt task info to be updated
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: boolean
+          description: OK
+      summary: Update RAG Task
+      tags:
+      - Rag
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /api/v2/prompt/{promptId}:
+    delete:
+      description: Delete prompt. Returns success or failure.
+      operationId: deletePrompt
+      parameters:
+      - description: The promptId to be deleted
+        explode: false
+        in: path
+        name: promptId
+        required: true
+        schema:
+          format: int64
+          type: integer
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: boolean
+          description: OK
+      summary: Delete Prompt
+      tags:
+      - Prompt
+      x-accepts:
+      - application/json
+    put:
+      description: "Update prompt, refer to /api/v2/prompt/create, required field:\
+        \ promptId. Returns success or failure."
+      operationId: updatePrompt
+      parameters:
+      - description: The promptId to be updated
+        explode: false
+        in: path
+        name: promptId
+        required: true
+        schema:
+          format: int64
+          type: integer
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            example:
+              version: 2
+              name: Second Test Prompt (New)
+              visibility: public
+              description: Second prompt description (new)
+              template: "I wanna call you {robot}"
+              inputs: "{\"robot\": null}"
+              tags:
+              - test2
+              - demo2
+              - robot
+              aiModels:
+              - "123"
+              - "456"
+            schema:
+              $ref: '#/components/schemas/PromptUpdateDTO'
+        description: The prompt information to be updated
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: boolean
+          description: OK
+      summary: Update Prompt
+      tags:
+      - Prompt
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /api/v2/prompt/task/{promptTaskId}:
+    delete:
+      description: Delete a prompt task.
+      operationId: deletePromptTask
+      parameters:
+      - description: The promptTaskId to be deleted
+        explode: false
+        in: path
+        name: promptTaskId
+        required: true
+        schema:
+          minLength: 1
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: boolean
+          description: OK
+      summary: Delete Prompt Task
+      tags:
+      - Prompt Task
+      x-accepts:
+      - application/json
+    get:
+      description: Get the prompt task details.
+      operationId: getPromptTask
+      parameters:
+      - description: The promptTaskId to be queried
+        explode: false
+        in: path
+        name: promptTaskId
+        required: true
+        schema:
+          minLength: 1
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PromptTaskDetailsDTO'
+          description: OK
+      summary: Get Prompt Task
+      tags:
+      - Prompt Task
+      x-accepts:
+      - application/json
+    put:
+      description: Update a prompt task.
+      operationId: updatePromptTask
+      parameters:
+      - description: The promptTaskId to be updated
+        explode: false
+        in: path
+        name: promptTaskId
+        required: true
+        schema:
+          minLength: 1
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PromptTaskDTO'
+        description: The prompt task info to be updated
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: boolean
+          description: OK
+      summary: Update Prompt Task
+      tags:
+      - Prompt Task
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /api/v2/plugin/{pluginId}:
+    delete:
+      description: Delete plugin. Returns success or failure.
+      operationId: deletePlugin
+      parameters:
+      - description: The pluginId to be deleted
+        explode: false
+        in: path
+        name: pluginId
+        required: true
+        schema:
+          format: int64
+          type: integer
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: boolean
+          description: OK
+      summary: Delete Plugin
+      tags:
+      - Plugin
+      x-accepts:
+      - application/json
+    put:
+      description: "Update plugin, refer to /api/v2/plugin/create, required field:\
+        \ pluginId. Returns success or failure."
+      operationId: updatePlugin
+      parameters:
+      - description: The pluginId to be updated
+        explode: false
+        in: path
+        name: pluginId
+        required: true
+        schema:
+          format: int64
+          type: integer
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            example:
+              name: Second Test Plugin (New)
+              visibility: public
+              tags:
+              - test2
+              - demo2
+              - business
+            schema:
+              $ref: '#/components/schemas/PluginUpdateDTO'
+        description: The plugin information to be updated
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: boolean
+          description: OK
+      summary: Update Plugin
+      tags:
+      - Plugin
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /api/v2/plugin/refresh/{pluginId}:
+    put:
+      description: "For online manifest, api-docs information provided at the time\
+        \ of entry, this interface can immediately refresh the information in the\
+        \ system cache (default cache time is 1 hour). Generally, there is no need\
+        \ to call, unless you know that the corresponding plugin platform has just\
+        \ updated the interface, and the business side wants to get the latest information\
+        \ immediately, then call this interface to delete the system cache."
+      operationId: refreshPluginInfo
+      parameters:
+      - description: The pluginId to be fetched
+        explode: false
+        in: path
+        name: pluginId
+        required: true
+        schema:
+          format: int64
+          type: integer
+        style: simple
+      responses:
+        "200":
+          description: OK
+      summary: Refresh Plugin Information
+      tags:
+      - Plugin
+      x-accepts:
+      - application/json
+  /api/v2/org/manage/{username}/subordinates:
+    delete:
+      description: Fully delete the direct subordinate relationship of the subordinate
+        account.
+      operationId: removeSubordinateSubordinatesTree
+      parameters:
+      - description: "The account being operated, must be a subordinate account of\
+          \ the current account"
+        explode: false
+        in: path
+        name: username
+        required: true
+        schema:
+          minLength: 1
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: boolean
+          description: OK
+      summary: Clear Subordinate Relationship
+      tags:
+      - Organization
+      x-accepts:
+      - application/json
+    get:
+      description: "Get the subordinate relationship of the subordinate account, including\
+        \ direct and indirect subordinates, default does not include virtual managed\
+        \ subordinates, so there will be no circular relationship.<br/>By specifying\
+        \ all=1, virtual managed subordinates can be returned, in this case, there\
+        \ may be a circular relationship."
+      operationId: getSubordinateSubordinates
+      parameters:
+      - description: "The account being queried, must be a subordinate account of\
+          \ the current account"
+        explode: false
+        in: path
+        name: username
+        required: true
+        schema:
+          minLength: 1
+          type: string
+        style: simple
+      - description: Whether to return virtual managed subordinates
+        explode: true
+        in: query
+        name: all
+        required: false
+        schema:
+          type: string
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  type: string
+                type: array
+          description: OK
+      summary: Get Subordinate Relationship
+      tags:
+      - Organization
+      x-accepts:
+      - application/json
+    put:
+      description: "Fully update the direct subordinate relationship of the subordinate\
+        \ account (i.e., will delete the relationship that existed before but is not\
+        \ in this list), if there is a circular relationship, it will automatically\
+        \ be set as a virtual relationship."
+      operationId: updateSubordinateSubordinates
+      parameters:
+      - description: "The account being operated, must be a subordinate account of\
+          \ the current account"
+        explode: false
+        in: path
+        name: username
+        required: true
+        schema:
+          minLength: 1
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              items:
+                type: string
+              type: array
+        description: "The (direct) subordinate account of the subordinate account,\
+          \ all accounts must be subordinate accounts of the current account"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: boolean
+          description: OK
+      summary: Update Subordinate Relationship
+      tags:
+      - Organization
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /api/v2/org/manage/{username}/owners:
+    get:
+      description: |
+        Get the superior relationship of the subordinate account, including direct and indirect owners, default does not include virtual reported owners, so there will be no circular relationship.<br/>
+        By specifying all=1, virtual reported owners can be returned, in this case, there may be a circular relationship.
+      operationId: getSubordinateOwners
+      parameters:
+      - description: "The account being queried, must be a subordinate account of\
+          \ the current account"
+        explode: false
+        in: path
+        name: username
+        required: true
+        schema:
+          minLength: 1
+          type: string
+        style: simple
+      - description: Whether to return virtual reported owners
+        explode: true
+        in: query
+        name: all
+        required: false
+        schema:
+          type: string
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  type: string
+                type: array
+          description: OK
+      summary: Get Superior Relationship
+      tags:
+      - Organization
+      x-accepts:
+      - application/json
+    put:
+      description: "Fully update the direct superior relationship of the subordinate\
+        \ account (i.e., will delete the relationship that existed before but is not\
+        \ in this list), if there is a circular relationship, it will automatically\
+        \ be set as a virtual relationship."
+      operationId: updateSubordinateOwners
+      parameters:
+      - description: "The account being operated, must be a subordinate account of\
+          \ the current account"
+        explode: false
+        in: path
+        name: username
+        required: true
+        schema:
+          minLength: 1
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              items:
+                type: string
+              type: array
+        description: "The (direct) superior account of the subordinate account, all\
+          \ accounts must be subordinate accounts of the current account"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: boolean
+          description: OK
+      summary: Update Superior Relationship
+      tags:
+      - Organization
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /api/v2/org/authority/{username}:
+    get:
+      description: List the permission list of the subordinate account.
+      operationId: listSubordinateAuthorities
+      parameters:
+      - description: Username
+        explode: false
+        in: path
+        name: username
+        required: true
+        schema:
+          minLength: 1
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  type: string
+                type: array
+          description: OK
+      summary: List Subordinate Permissions
+      tags:
+      - Organization
+      x-accepts:
+      - application/json
+    put:
+      description: "Update the permission list of the subordinate account, the granted\
+        \ permissions cannot be higher than the permissions owned by oneself, for\
+        \ example, a resource administrator cannot grant the role of an organization\
+        \ administrator to a subordinate account."
+      operationId: updateSubordinateAuthorities
+      parameters:
+      - description: Username
+        explode: false
+        in: path
+        name: username
+        required: true
+        schema:
+          minLength: 1
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              items:
+                type: string
+              type: array
+              uniqueItems: true
+        description: Permission list
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: boolean
+          description: OK
+      summary: Update Subordinate Permissions
+      tags:
+      - Organization
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /api/v2/chat/{chatId}:
+    delete:
+      description: Delete the chat session.
+      operationId: deleteChat
+      parameters:
+      - description: Chat session identifier
+        explode: false
+        in: path
+        name: chatId
+        required: true
+        schema:
+          minLength: 1
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: boolean
+          description: OK
+      summary: Delete Chat Session
+      tags:
+      - Chat
+      x-accepts:
+      - application/json
+    put:
+      description: Update the chat session.
+      operationId: updateChat
+      parameters:
+      - description: Chat session identifier
+        explode: false
+        in: path
+        name: chatId
+        required: true
+        schema:
+          minLength: 1
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChatUpdateDTO'
+        description: The chat session information to be updated
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: boolean
+          description: OK
+      summary: Update Chat Session
+      tags:
+      - Chat
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /api/v2/character/{characterId}:
+    delete:
+      description: Delete character. Returns success or failure.
+      operationId: deleteCharacter
+      parameters:
+      - description: The characterId to be deleted
+        explode: false
+        in: path
+        name: characterId
+        required: true
+        schema:
+          format: int64
+          type: integer
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: boolean
+          description: OK
+      summary: Delete Character
+      tags:
+      - Character
+      x-accepts:
+      - application/json
+    put:
+      description: "Update character, refer to /api/v2/character/create, required\
+        \ field: characterId. Returns success or failure."
+      operationId: updateCharacter
+      parameters:
+      - description: The characterId to be updated
+        explode: false
+        in: path
+        name: characterId
+        required: true
+        schema:
+          format: int64
+          type: integer
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            example:
+              version: 2
+              name: Second Test Character (New)
+              visibility: public
+              description: Second character description (new)
+              profile: I am Kelvin
+              tags:
+              - test2
+              - demo2
+              - robot
+            schema:
+              $ref: '#/components/schemas/CharacterUpdateDTO'
+        description: The character information to be updated
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: boolean
+          description: OK
+      summary: Update Character
+      tags:
+      - Character
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /api/v2/character/backend/{characterBackendId}:
+    delete:
+      description: Remove a backend configuration.
+      operationId: removeCharacterBackend
+      parameters:
+      - description: The characterBackendId to be removed
+        explode: false
+        in: path
+        name: characterBackendId
+        required: true
+        schema:
+          minLength: 1
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: boolean
+          description: OK
+      summary: Remove Character Backend
+      tags:
+      - Character
+      x-accepts:
+      - application/json
+    put:
+      description: Update a backend configuration.
+      operationId: updateCharacterBackend
+      parameters:
+      - description: The characterBackendId to be updated
+        explode: false
+        in: path
+        name: characterBackendId
+        required: true
+        schema:
+          minLength: 1
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CharacterBackendDTO'
+        description: The character backend configuration to be updated
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: boolean
+          description: OK
+      summary: Update Character Backend
+      tags:
+      - Character
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /api/v2/character/backend/default/{characterBackendId}:
+    put:
+      description: Set the default backend configuration.
+      operationId: setDefaultCharacterBackend
+      parameters:
+      - description: The characterBackendId to be set to default
+        explode: false
+        in: path
+        name: characterBackendId
+        required: true
+        schema:
+          minLength: 1
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: boolean
+          description: OK
+      summary: Set Default Character Backend
+      tags:
+      - Character
+      x-accepts:
+      - application/json
+  /api/v2/ai/apikey/enable/{id}:
+    put:
+      description: Enable the credential information of the model provider.
+      operationId: enableAiApiKey
+      parameters:
+      - description: Credential identifier
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          format: int64
+          type: integer
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: boolean
+          description: OK
+      summary: Enable Model Provider Credential
+      tags:
+      - AI Service
+      x-accepts:
+      - application/json
+  /api/v2/ai/apikey/disable/{id}:
+    put:
+      description: Disable the credential information of the model provider.
+      operationId: disableAiApiKey
+      parameters:
+      - description: Credential identifier
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          format: int64
+          type: integer
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: boolean
+          description: OK
+      summary: Disable Model Provider Credential
+      tags:
+      - AI Service
+      x-accepts:
+      - application/json
+  /api/v2/agent/{agentId}:
+    delete:
+      description: Delete agent. Return success or failure.
+      operationId: deleteAgent
+      parameters:
+      - description: AgentId to be deleted
+        explode: false
+        in: path
+        name: agentId
+        required: true
+        schema:
+          format: int64
+          type: integer
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: boolean
+          description: OK
+      summary: Delete Agent
+      tags:
+      - Agent
+      x-accepts:
+      - application/json
+    put:
+      description: "Update agent, refer to /api/v2/agent/create, required field: agentId.\
+        \ Return success or failure."
+      operationId: updateAgent
+      parameters:
+      - description: AgentId to be updated
+        explode: false
+        in: path
+        name: agentId
+        required: true
+        schema:
+          format: int64
+          type: integer
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            example:
+              version: 2
+              name: Second Test Agent (New)
+              visibility: public
+              description: Second agent description (new)
+              config: "{}"
+              inputs: "{\"robot\": null}"
+              tags:
+              - test2
+              - demo2
+              - robot
+              aiModels:
+              - "123"
+              - "456"
+            schema:
+              $ref: '#/components/schemas/AgentUpdateDTO'
+        description: Agent information to be updated
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: boolean
+          description: OK
+      summary: Update Agent
+      tags:
+      - Agent
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /api/v2/admin/user:
+    post:
+      description: Create user.
+      operationId: createUser
+      requestBody:
+        content:
+          application/json:
+            example:
+              username: Jack
+              password: jack
+              nickname: Jack（测试账号）
+            schema:
+              $ref: '#/components/schemas/UserFullDetailsDTO'
+        description: User information
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: boolean
+          description: OK
+      summary: Create User
+      tags:
+      - Account Manager (for admin)
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+    put:
+      description: Update user information.
+      operationId: updateUser
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserFullDetailsDTO'
+        description: User information
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: boolean
+          description: OK
+      summary: Update User
+      tags:
+      - Account Manager (for admin)
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /api/v2/admin/token/{token}:
+    delete:
+      description: Delete the specified API Token.
+      operationId: deleteTokenForUser
+      parameters:
+      - description: API Token
+        explode: false
+        in: path
+        name: token
+        required: true
+        schema:
+          minLength: 1
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: boolean
+          description: OK
+      summary: Delete API Token
+      tags:
+      - Account Manager (for admin)
+      x-accepts:
+      - application/json
+    put:
+      description: Disable the specified API Token.
+      operationId: disableTokenForUser
+      parameters:
+      - description: API Token
+        explode: false
+        in: path
+        name: token
+        required: true
+        schema:
+          minLength: 1
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: boolean
+          description: OK
+      summary: Disable API Token
+      tags:
+      - Account Manager (for admin)
+      x-accepts:
+      - application/json
+  /api/v2/admin/authority/{username}:
+    get:
+      description: List the user's permissions.
+      operationId: listAuthoritiesOfUser
+      parameters:
+      - description: Username
+        explode: false
+        in: path
+        name: username
+        required: true
+        schema:
+          minLength: 1
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  type: string
+                type: array
+                uniqueItems: true
+          description: OK
+      summary: List User Permissions
+      tags:
+      - Account Manager (for admin)
+      x-accepts:
+      - application/json
+    put:
+      description: Update the user's permission list.
+      operationId: updateAuthoritiesOfUser
+      parameters:
+      - description: Username
+        explode: false
+        in: path
+        name: username
+        required: true
+        schema:
+          minLength: 1
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              items:
+                type: string
+              type: array
+              uniqueItems: true
+        description: Permission list
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: boolean
+          description: OK
+      summary: Update User Permissions
+      tags:
+      - Account Manager (for admin)
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /api/v2/account/token/{token}:
+    delete:
+      description: Delete an API Token.
+      operationId: deleteToken
+      parameters:
+      - description: Token content
+        explode: false
+        in: path
+        name: token
+        required: true
+        schema:
+          minLength: 1
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            text/plain:
+              schema:
+                type: string
+          description: OK
+      summary: Delete API Token
+      tags:
+      - Account
+      x-accepts:
+      - text/plain
+    put:
+      description: "Disable an API Token, the token is not deleted."
+      operationId: disableToken
+      parameters:
+      - description: Token content
+        explode: false
+        in: path
+        name: token
+        required: true
+        schema:
+          minLength: 1
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            text/plain:
+              schema:
+                type: string
+          description: OK
+      summary: Disable API Token
+      tags:
+      - Account
+      x-accepts:
+      - text/plain
+  /api/v2/account/token/id/{id}:
+    delete:
+      description: Delete the API token by id.
+      operationId: deleteTokenById
+      parameters:
+      - description: Token id
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          format: int64
+          type: integer
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: boolean
+          description: OK
+      summary: Delete API Token by Id
+      tags:
+      - Account
+      x-accepts:
+      - application/json
+    get:
+      description: Get the API token by id.
+      operationId: getTokenById
+      parameters:
+      - description: Token id
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          format: int64
+          type: integer
+        style: simple
+      responses:
+        "200":
+          content:
+            text/plain:
+              schema:
+                type: string
+          description: OK
+      summary: Get API Token by Id
+      tags:
+      - Account
+      x-accepts:
+      - text/plain
+    put:
+      description: Disable the API token by id.
+      operationId: disableTokenById
+      parameters:
+      - description: Token id
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          format: int64
+          type: integer
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: boolean
+          description: OK
+      summary: Disable API Token by Id
+      tags:
+      - Account
+      x-accepts:
+      - application/json
+  /api/v2/account/details:
+    get:
+      description: "Return the detailed user information of the current account, the\
+        \ fields refer to the [standard claims](https://openid.net/specs/openid-connect-core-1_0.html#Claims)\
+        \ of OpenID Connect (OIDC)."
+      operationId: getUserDetails
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserDetailsDTO'
+          description: OK
+      summary: Get User Details
+      tags:
+      - Account
+      x-accepts:
+      - application/json
+    put:
+      description: Update the detailed user information of the current account.
+      operationId: updateUserInfo
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserDetailsDTO'
+        description: User information
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: boolean
+          description: OK
+      summary: Update User Details
+      tags:
+      - Account
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /api/v2/stats/{infoType}/{infoId}/{statsType}:
+    post:
+      description: Increase the statistics of the corresponding metrics of the corresponding
+        resources by one. Return the latest statistics.
+      operationId: increaseStatistic
+      parameters:
+      - description: "Info type: prompt | agent | plugin | character"
+        explode: false
+        in: path
+        name: infoType
+        required: true
+        schema:
+          minLength: 1
+          type: string
+        style: simple
+      - description: Unique resource identifier
+        explode: false
+        in: path
+        name: infoId
+        required: true
+        schema:
+          minLength: 1
+          type: string
+        style: simple
+      - description: "Statistics type: view_count | refer_count | recommend_count\
+          \ | score"
+        explode: false
+        in: path
+        name: statsType
+        required: true
+        schema:
+          minLength: 1
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                format: int64
+                type: integer
+          description: OK
+      summary: Increase Statistics
+      tags:
+      - Interactive Statistics
+      x-accepts:
+      - application/json
+  /api/v2/stats/{infoType}/{infoId}/{statsType}/{delta}:
+    post:
+      description: Add the statistics of the corresponding metrics of the corresponding
+        resources. The increment can be negative. Return the latest statistics.
+      operationId: addStatistic
+      parameters:
+      - description: "Info type: prompt | agent | plugin | character"
+        explode: false
+        in: path
+        name: infoType
+        required: true
+        schema:
+          minLength: 1
+          type: string
+        style: simple
+      - description: Unique resource identifier
+        explode: false
+        in: path
+        name: infoId
+        required: true
+        schema:
+          minLength: 1
+          type: string
+        style: simple
+      - description: "Statistics type: view_count | refer_count | recommend_count\
+          \ | score"
+        explode: false
+        in: path
+        name: statsType
+        required: true
+        schema:
+          minLength: 1
+          type: string
+        style: simple
+      - description: Delta in statistical value
+        explode: false
+        in: path
+        name: delta
+        required: true
+        schema:
+          format: int64
+          type: integer
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                format: int64
+                type: integer
+          description: OK
+      summary: Add Statistics
+      tags:
+      - Interactive Statistics
+      x-accepts:
+      - application/json
+  /api/v2/rag/task/{characterUid}:
+    post:
+      description: Create a RAG task.
+      operationId: createRagTask
+      parameters:
+      - description: The characterUid to be added a RAG task
+        explode: false
+        in: path
+        name: characterUid
+        required: true
+        schema:
+          minLength: 1
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RagTaskDTO'
+        description: The RAG task to be added
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                format: int64
+                type: integer
+          description: OK
+      summary: Create RAG Task
+      tags:
+      - Rag
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /api/v2/rag/task/start/{taskId}:
+    post:
+      description: Start a RAG task.
+      operationId: startRagTask
+      parameters:
+      - description: The taskId to be started
+        explode: false
+        in: path
+        name: taskId
+        required: true
+        schema:
+          format: int64
+          type: integer
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: boolean
+          description: OK
+      summary: Start RAG Task
+      tags:
+      - Rag
+      x-accepts:
+      - application/json
+  /api/v2/rag/task/cancel/{taskId}:
+    post:
+      description: Cancel a RAG task.
+      operationId: cancelRagTask
+      parameters:
+      - description: The taskId to be canceled
+        explode: false
+        in: path
+        name: taskId
+        required: true
+        schema:
+          format: int64
+          type: integer
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: boolean
+          description: OK
+      summary: Cancel RAG Task
+      tags:
+      - Rag
+      x-accepts:
+      - application/json
+  /api/v2/public/prompt/search:
+    post:
+      description: |
+        Search prompts:
+        - Specifiable query fields, and relationship:
+          - Scope: public(fixed).
+          - Username: exact match. If not specified, search all users.
+          - Tags: exact match (support and, or logic).
+          - Model type: exact match (support and, or logic).
+          - Name: left match.
+          - Type, exact match: string (default) | chat.
+          - Language, exact match.
+          - General: name, description, template, example, fuzzy match, one hit is enough; public scope + all user's general search does not guarantee timeliness.
+        - A certain sorting rule can be specified, such as view count, reference count, rating, time, descending or ascending.
+        - The search result is the prompt summary content.
+        - Support pagination.
+      operationId: searchPublicPromptSummary
+      requestBody:
+        content:
+          application/json:
+            example:
+              where:
+                visibility: public
+                username: amin
+                name: Second Test
+                text: (new)
+                tags:
+                - demo2
+                aiModels:
+                - "123"
+              orderBy:
+              - version
+              - modifyTime asc
+              pageNum: 0
+              pageSize: 1
+            schema:
+              $ref: '#/components/schemas/PromptQueryDTO'
+        description: Query conditions
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: '#/components/schemas/PromptSummaryDTO'
+                type: array
+          description: OK
+      summary: Search Public Prompt Summary
+      tags:
+      - Prompt
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /api/v2/public/prompt/count:
+    post:
+      description: Calculate the number of prompts according to the specified query
+        conditions.
+      operationId: countPublicPrompts
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PromptQueryDTO'
+        description: Query conditions
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                format: int64
+                type: integer
+          description: OK
+      summary: Calculate Number of Public Prompts
+      tags:
+      - Prompt
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /api/v2/public/character/search:
+    post:
+      description: |
+        Search characters:
+        - Specifiable query fields, and relationship:
+          - Scope: public(fixed).
+          - Username: exact match. If not specified, search all users.
+          - Tags: exact match (support and, or logic).
+          - Name: left match.
+          - Language, exact match.
+          - General: name, description, profile, chat style, experience, fuzzy match, one hit is enough; public scope + all user's general search does not guarantee timeliness.
+        - A certain sorting rule can be specified, such as view count, reference count, rating, time, descending or ascending.
+        - The search result is the character summary content.
+        - Support pagination.
+      operationId: searchPublicCharacterSummary
+      requestBody:
+        content:
+          application/json:
+            example:
+              where:
+                visibility: public
+                username: amin
+                name: Second Test
+                text: (new)
+                tags:
+                - demo2
+              orderBy:
+              - version
+              - modifyTime asc
+              pageNum: 0
+              pageSize: 1
+            schema:
+              $ref: '#/components/schemas/CharacterQueryDTO'
+        description: Query conditions
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: '#/components/schemas/CharacterSummaryDTO'
+                type: array
+          description: OK
+      summary: Search Public Character Summary
+      tags:
+      - Character
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /api/v2/public/character/count:
+    post:
+      description: Calculate the number of characters according to the specified query
+        conditions.
+      operationId: countPublicCharacters
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CharacterQueryDTO'
+        description: Query conditions
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                format: int64
+                type: integer
+          description: OK
+      summary: Calculate Number of Public Characters
+      tags:
+      - Character
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /api/v2/prompt:
+    post:
+      description: |
+        Create a prompt, required fields:
+        - Prompt name
+        - Prompt content
+        - Applicable model
+
+        Limitations:
+        - Description: 300 characters
+        - Template: 1000 characters
+        - Example: 2000 characters
+        - Tags: 5
+        - Parameters: 10
+      operationId: createPrompt
+      requestBody:
+        content:
+          application/json:
+            example:
+              name: A Test Prompt
+              description: A prompt description
+              template: "Hello world. I'm {name}"
+              inputs: "{\"name\": null}"
+              tags:
+              - test
+              - demo
+              aiModels:
+              - "123"
+            schema:
+              $ref: '#/components/schemas/PromptCreateDTO'
+        description: Information of the prompt to be created
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                format: int64
+                type: integer
+          description: OK
+      summary: Create Prompt
+      tags:
+      - Prompt
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /api/v2/prompt/versions/{name}:
+    post:
+      description: List the versions and corresponding promptIds by prompt name.
+      operationId: listPromptVersionsByName
+      parameters:
+      - description: Prompt name
+        explode: false
+        in: path
+        name: name
+        required: true
+        schema:
+          minLength: 1
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: '#/components/schemas/PromptItemForNameDTO'
+                type: array
+          description: OK
+      summary: List Versions by Prompt Name
+      tags:
+      - Prompt
+      x-accepts:
+      - application/json
+  /api/v2/prompt/task:
+    post:
+      description: Create a prompt task.
+      operationId: createPromptTask
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PromptTaskDTO'
+        description: The prompt task to be added
+        required: true
+      responses:
+        "200":
+          content:
+            text/plain:
+              schema:
+                type: string
+          description: OK
+      summary: Create Prompt Task
+      tags:
+      - Prompt Task
+      x-content-type: application/json
+      x-accepts:
+      - text/plain
+  /api/v2/prompt/send:
+    post:
+      description: "Send the prompt to the AI service. Note that if the embedding\
+        \ model is called, the return is an embedding array, placed in the details\
+        \ field of the result; the original text is in the text field of the result."
+      operationId: sendPrompt
+      requestBod
+# [Conteúdo truncado para caber no prompt]
+```\n\
+    \nWith this, FreeChat will not automatically install these services, but rather\
+    \ use the configuration information to connect directly.\n\nIf your Kubernetes\
+    \ cluster does not have a standalone monitoring system, you can enable the following\
+    \ switch. This will install Prometheus and Grafana services in the same namespace,\
+    \ dedicated to monitoring the status of the services under the FreeChat application:\n\
+    ```yaml\nprometheus:\n  enabled: true\ngrafana:\n  enabled: true\n```\n\n### Running\
+    \ Locally\nYou can also run FreeChat locally. Currently supported on MacOS and\
+    \ Linux (although only tested on MacOS). You need to install the Docker toolset\
+    \ and have a network that can access [Docker Hub](https://hub.docker.com/).\n\n\
+    Once ready, enter the `scripts/` directory and run `local-run.sh`, which will\
+    \ download and run the necessary docker containers. After a successful startup,\
+    \ you can access `http://localhost` via a browser to see the locally running freechat.fun.\
+    \ The built-in administrator username and password are \"admin:freechat\". Use\
+    \ `local-run.sh --help` to view the supported options of the script. Good luck!\n\
+    \n### Running in an IDE\nTo run FreeChat in an IDE, you need to start all dependent\
+    \ services first but do not need to run the container for the FreeChat application\
+    \ itself. You can execute the `scripts/local-deps.sh` script to start services\
+    \ like `MySQL`, `Redis`, `Milvus`, etc., locally. Once done, open and debug `freechat-start/src/main/java/fun/freechat/Application.java`。\
+    Make sure you have set the following startup VM options:\n```shell\n-Dspring.config.location=classpath:/application.yml\
+    \ \\\n-DAPP_HOME=local-data/freechat \\\n-Dspring.profiles.active=local\n```\n\
+    \n### Use SDK\n#### Java\n- **Dependency**\n```xml\n<dependency>\n  <groupId>fun.freechat</groupId>\n\
+    \  <artifactId>freechat-sdk</artifactId>\n  <version>${freechat-sdk.version}</version>\n\
+    </dependency>\n```\n\n- **Example**\n```java\nimport fun.freechat.client.ApiClient;\n\
+    import fun.freechat.client.ApiException;\nimport fun.freechat.client.Configuration;\n\
+    import fun.freechat.client.api.AccountApi;\nimport fun.freechat.client.auth.ApiKeyAuth;\n\
+    import fun.freechat.client.model.UserDetailsDTO;\n\npublic class AccountClientExample\
+    \ {\n    public static void main(String[] args) {\n        ApiClient defaultClient\
+    \ = Configuration.getDefaultApiClient();\n        defaultClient.setBasePath(\"\
+    https://freechat.fun\");\n        \n        // Configure HTTP bearer authorization:\
+    \ bearerAuth\n        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication(\"\
+    bearerAuth\");\n        bearerAuth.setBearerToken(\"FREECHAT_TOKEN\");\n\n   \
+    \     AccountApi apiInstance = new AccountApi(defaultClient);\n        try {\n\
+    \            UserDetailsDTO result = apiInstance.getUserDetails();\n         \
+    \   System.out.println(result);\n        } catch (ApiException e) {\n        \
+    \    e.printStackTrace();\n        }\n    }\n}\n```\n\n#### Python\n- **Installation**\n\
+    ```shell\npip install freechat-sdk\n```\n\n- **Example**\n```python\nimport freechat_sdk\n\
+    from freechat_sdk.rest import ApiException\nfrom pprint import pprint\n\n# Defining\
+    \ the host is optional and defaults to https://freechat.fun\n# See configuration.py\
+    \ for a list of all supported configuration parameters.\nconfiguration = freechat_sdk.Configuration(\n\
+    \    host = \"https://freechat.fun\"\n)\n\n# Configure Bearer authorization: bearerAuth\n\
+    configuration = freechat_sdk.Configuration(\n    access_token = os.environ[\"\
+    FREECHAT_TOKEN\"]\n)\n\n# Enter a context with an instance of the API client\n\
+    with freechat_sdk.ApiClient(configuration) as api_client:\n    # Create an instance\
+    \ of the API class\n    api_instance = freechat_sdk.AccountApi(api_client)\n\n\
+    \    try:\n        details = api_instance.get_user_details()\n        pprint(details)\n\
+    \    except ApiException as e:\n        print(\"Exception when calling AccountClient->get_user_details:\
+    \ %s\\n\" % e)\n```\n\n#### TypeScript\n- **Installation**\n```shell\nnpm install\
+    \ freechat-sdk --save\n```\n\n- **Example**\n\nRefer to [FreeChatApiContext.tsx](https://github.com/freechat-fun/freechat/blob/main/freechat-web/src/contexts/FreeChatApiProvider.tsx)\n\
+    \n## System Dependencies\n| | Projects\n| ---- | ----\n| Application Framework\
+    \ | [Spring Boot](https://spring.io/projects/spring-boot/)\n| LLM Framework |\
+    \ [LangChain4j](https://docs.langchain4j.dev/)\n| Model Providers | [Ollama](https://ollama.com/),\
+    \ [OpenAI](https://platform.openai.com/), [Azure OpenAI](https://oai.azure.com/),\
+    \ [DashScope(Alibaba)](https://dashscope.aliyun.com/)\n| Database Systems | [MySQL](https://www.mysql.com/),\
+    \ [Redis](https://redis.io/), [Milvus](https://milvus.io/)\n| Monitoring & Alerting\
+    \ | [Kube State Metrics](https://kubernetes.io/docs/concepts/cluster-administration/kube-state-metrics/),\
+    \ [Prometheus](https://prometheus.io/), [Promtail](https://grafana.com/docs/loki/latest/send-data/promtail/),\
+    \ [Loki](https://grafana.com/oss/loki/), [Grafana](https://grafana.com/)\n| OpenAPI\
+    \ Tools | [Springdoc-openapi](https://springdoc.org/), [OpenAPI Generator](https://github.com/OpenAPITools/openapi-generator),\
+    \ [OpenAPI Explorer](https://github.com/Authress-Engineering/openapi-explorer)\n\
+    \n## Collaboration\n### Application Integration\nThe FreeChat system is entirely\
+    \ oriented towards Open APIs. The site [freechat.fun](https://freechat.fun) is\
+    \ developed using its TypeScript SDK and hardly depends on private interfaces.\
+    \ You can use these online interfaces to develop your own applications or sites,\
+    \ making them fit your preferences. Currently, the online FreeChat service is\
+    \ completely free and there are no current plans for charging.\n\n### Model Integration\n\
+    FreeChat aims to explore AI virtual character technology with anthropomorphic\
+    \ characteristics. If you are researching this area and hope FreeChat supports\
+    \ your model, please contact us. We look forward to AI technology helping people\
+    \ create their own \"soul mates\" in the future.\n"
+  title: FreeChat OpenAPI Definition
+  version: 2.6.0
+servers:
+- url: http://127.0.0.1:8080/
+security:
+- bearerAuth: []
+tags:
+- description: "Application metadata, viewable only by super administrators."
+  name: App Meta (for admin)
+- description: "System encryption service, callable only by super administrators."
+  name: Encryption Manager (for admin)
+- description: "Manage tags, callable only by super administrators and business administrators."
+  name: "Tag Manager (for biz, admin)"
+- description: "Application configuration information, viewable only by super administrators."
+  name: App Config (for admin)
+- description: "Manage users, callable only by super administrators."
+  name: Account Manager (for admin)
+paths:
+  /api/v2/rag/task/{taskId}:
+    delete:
+      description: Delete a RAG task.
+      operationId: deleteRagTask
+      parameters:
+      - description: The taskId to be deleted
+        explode: false
+        in: path
+        name: taskId
+        required: true
+        schema:
+          format: int64
+          type: integer
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: boolean
+          description: OK
+      summary: Delete RAG Task
+      tags:
+      - Rag
+      x-accepts:
+      - application/json
+    get:
+      description: Get the RAG task details.
+      operationId: getRagTask
+      parameters:
+      - description: The taskId to be queried
+        explode: false
+        in: path
+        name: taskId
+        required: true
+        schema:
+          format: int64
+          type: integer
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RagTaskDetailsDTO'
+          description: OK
+      summary: Get RAG Task
+      tags:
+      - Rag
+      x-accepts:
+      - application/json
+    put:
+      description: Update a RAG task.
+      operationId: updateRagTask
+      parameters:
+      - description: The taskId to be updated
+        explode: false
+        in: path
+        name: taskId
+        required: true
+        schema:
+          format: int64
+          type: integer
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RagTaskDTO'
+        description: The prompt task info to be updated
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: boolean
+          description: OK
+      summary: Update RAG Task
+      tags:
+      - Rag
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /api/v2/prompt/{promptId}:
+    delete:
+      description: Delete prompt. Returns success or failure.
+      operationId: deletePrompt
+      parameters:
+      - description: The promptId to be deleted
+        explode: false
+        in: path
+        name: promptId
+        required: true
+        schema:
+          format: int64
+          type: integer
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: boolean
+          description: OK
+      summary: Delete Prompt
+      tags:
+      - Prompt
+      x-accepts:
+      - application/json
+    put:
+      description: "Update prompt, refer to /api/v2/prompt/create, required field:\
+        \ promptId. Returns success or failure."
+      operationId: updatePrompt
+      parameters:
+      - description: The promptId to be updated
+        explode: false
+        in: path
+        name: promptId
+        required: true
+        schema:
+          format: int64
+          type: integer
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            example:
+              version: 2
+              name: Second Test Prompt (New)
+              visibility: public
+              description: Second prompt description (new)
+              template: "I wanna call you {robot}"
+              inputs: "{\"robot\": null}"
+              tags:
+              - test2
+              - demo2
+              - robot
+              aiModels:
+              - "123"
+              - "456"
+            schema:
+              $ref: '#/components/schemas/PromptUpdateDTO'
+        description: The prompt information to be updated
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: boolean
+          description: OK
+      summary: Update Prompt
+      tags:
+      - Prompt
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /api/v2/prompt/task/{promptTaskId}:
+    delete:
+      description: Delete a prompt task.
+      operationId: deletePromptTask
+      parameters:
+      - description: The promptTaskId to be deleted
+        explode: false
+        in: path
+        name: promptTaskId
+        required: true
+        schema:
+          minLength: 1
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: boolean
+          description: OK
+      summary: Delete Prompt Task
+      tags:
+      - Prompt Task
+      x-accepts:
+      - application/json
+    get:
+      description: Get the prompt task details.
+      operationId: getPromptTask
+      parameters:
+      - description: The promptTaskId to be queried
+        explode: false
+        in: path
+        name: promptTaskId
+        required: true
+        schema:
+          minLength: 1
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PromptTaskDetailsDTO'
+          description: OK
+      summary: Get Prompt Task
+      tags:
+      - Prompt Task
+      x-accepts:
+      - application/json
+    put:
+      description: Update a prompt task.
+      operationId: updatePromptTask
+      parameters:
+      - description: The promptTaskId to be updated
+        explode: false
+        in: path
+        name: promptTaskId
+        required: true
+        schema:
+          minLength: 1
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PromptTaskDTO'
+        description: The prompt task info to be updated
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: boolean
+          description: OK
+      summary: Update Prompt Task
+      tags:
+      - Prompt Task
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /api/v2/plugin/{pluginId}:
+    delete:
+      description: Delete plugin. Returns success or failure.
+      operationId: deletePlugin
+      parameters:
+      - description: The pluginId to be deleted
+        explode: false
+        in: path
+        name: pluginId
+        required: true
+        schema:
+          format: int64
+          type: integer
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: boolean
+          description: OK
+      summary: Delete Plugin
+      tags:
+      - Plugin
+      x-accepts:
+      - application/json
+    put:
+      description: "Update plugin, refer to /api/v2/plugin/create, required field:\
+        \ pluginId. Returns success or failure."
+      operationId: updatePlugin
+      parameters:
+      - description: The pluginId to be updated
+        explode: false
+        in: path
+        name: pluginId
+        required: true
+        schema:
+          format: int64
+          type: integer
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            example:
+              name: Second Test Plugin (New)
+              visibility: public
+              tags:
+              - test2
+              - demo2
+              - business
+            schema:
+              $ref: '#/components/schemas/PluginUpdateDTO'
+        description: The plugin information to be updated
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: boolean
+          description: OK
+      summary: Update Plugin
+      tags:
+      - Plugin
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /api/v2/plugin/refresh/{pluginId}:
+    put:
+      description: "For online manifest, api-docs information provided at the time\
+        \ of entry, this interface can immediately refresh the information in the\
+        \ system cache (default cache time is 1 hour). Generally, there is no need\
+        \ to call, unless you know that the corresponding plugin platform has just\
+        \ updated the interface, and the business side wants to get the latest information\
+        \ immediately, then call this interface to delete the system cache."
+      operationId: refreshPluginInfo
+      parameters:
+      - description: The pluginId to be fetched
+        explode: false
+        in: path
+        name: pluginId
+        required: true
+        schema:
+          format: int64
+          type: integer
+        style: simple
+      responses:
+        "200":
+          description: OK
+      summary: Refresh Plugin Information
+      tags:
+      - Plugin
+      x-accepts:
+      - application/json
+  /api/v2/org/manage/{username}/subordinates:
+    delete:
+      description: Fully delete the direct subordinate relationship of the subordinate
+        account.
+      operationId: removeSubordinateSubordinatesTree
+      parameters:
+      - description: "The account being operated, must be a subordinate account of\
+          \ the current account"
+        explode: false
+        in: path
+        name: username
+        required: true
+        schema:
+          minLength: 1
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: boolean
+          description: OK
+      summary: Clear Subordinate Relationship
+      tags:
+      - Organization
+      x-accepts:
+      - application/json
+    get:
+      description: "Get the subordinate relationship of the subordinate account, including\
+        \ direct and indirect subordinates, default does not include virtual managed\
+        \ subordinates, so there will be no circular relationship.<br/>By specifying\
+        \ all=1, virtual managed subordinates can be returned, in this case, there\
+        \ may be a circular relationship."
+      operationId: getSubordinateSubordinates
+      parameters:
+      - description: "The account being queried, must be a subordinate account of\
+          \ the current account"
+        explode: false
+        in: path
+        name: username
+        required: true
+        schema:
+          minLength: 1
+          type: string
+        style: simple
+      - description: Whether to return virtual managed subordinates
+        explode: true
+        in: query
+        name: all
+        required: false
+        schema:
+          type: string
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  type: string
+                type: array
+          description: OK
+      summary: Get Subordinate Relationship
+      tags:
+      - Organization
+      x-accepts:
+      - application/json
+    put:
+      description: "Fully update the direct subordinate relationship of the subordinate\
+        \ account (i.e., will delete the relationship that existed before but is not\
+        \ in this list), if there is a circular relationship, it will automatically\
+        \ be set as a virtual relationship."
+      operationId: updateSubordinateSubordinates
+      parameters:
+      - description: "The account being operated, must be a subordinate account of\
+          \ the current account"
+        explode: false
+        in: path
+        name: username
+        required: true
+        schema:
+          minLength: 1
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              items:
+                type: string
+              type: array
+        description: "The (direct) subordinate account of the subordinate account,\
+          \ all accounts must be subordinate accounts of the current account"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: boolean
+          description: OK
+      summary: Update Subordinate Relationship
+      tags:
+      - Organization
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /api/v2/org/manage/{username}/owners:
+    get:
+      description: |
+        Get the superior relationship of the subordinate account, including direct and indirect owners, default does not include virtual reported owners, so there will be no circular relationship.<br/>
+        By specifying all=1, virtual reported owners can be returned, in this case, there may be a circular relationship.
+      operationId: getSubordinateOwners
+      parameters:
+      - description: "The account being queried, must be a subordinate account of\
+          \ the current account"
+        explode: false
+        in: path
+        name: username
+        required: true
+        schema:
+          minLength: 1
+          type: string
+        style: simple
+      - description: Whether to return virtual reported owners
+        explode: true
+        in: query
+        name: all
+        required: false
+        schema:
+          type: string
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  type: string
+                type: array
+          description: OK
+      summary: Get Superior Relationship
+      tags:
+      - Organization
+      x-accepts:
+      - application/json
+    put:
+      description: "Fully update the direct superior relationship of the subordinate\
+        \ account (i.e., will delete the relationship that existed before but is not\
+        \ in this list), if there is a circular relationship, it will automatically\
+        \ be set as a virtual relationship."
+      operationId: updateSubordinateOwners
+      parameters:
+      - description: "The account being operated, must be a subordinate account of\
+          \ the current account"
+        explode: false
+        in: path
+        name: username
+        required: true
+        schema:
+          minLength: 1
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              items:
+                type: string
+              type: array
+        description: "The (direct) superior account of the subordinate account, all\
+          \ accounts must be subordinate accounts of the current account"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: boolean
+          description: OK
+      summary: Update Superior Relationship
+      tags:
+      - Organization
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /api/v2/org/authority/{username}:
+    get:
+      description: List the permission list of the subordinate account.
+      operationId: listSubordinateAuthorities
+      parameters:
+      - description: Username
+        explode: false
+        in: path
+        name: username
+        required: true
+        schema:
+          minLength: 1
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  type: string
+                type: array
+          description: OK
+      summary: List Subordinate Permissions
+      tags:
+      - Organization
+      x-accepts:
+      - application/json
+    put:
+      description: "Update the permission list of the subordinate account, the granted\
+        \ permissions cannot be higher than the permissions owned by oneself, for\
+        \ example, a resource administrator cannot grant the role of an organization\
+        \ administrator to a subordinate account."
+      operationId: updateSubordinateAuthorities
+      parameters:
+      - description: Username
+        explode: false
+        in: path
+        name: username
+        required: true
+        schema:
+          minLength: 1
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              items:
+                type: string
+              type: array
+              uniqueItems: true
+        description: Permission list
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: boolean
+          description: OK
+      summary: Update Subordinate Permissions
+      tags:
+      - Organization
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /api/v2/chat/{chatId}:
+    delete:
+      description: Delete the chat session.
+      operationId: deleteChat
+      parameters:
+      - description: Chat session identifier
+        explode: false
+        in: path
+        name: chatId
+        required: true
+        schema:
+          minLength: 1
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: boolean
+          description: OK
+      summary: Delete Chat Session
+      tags:
+      - Chat
+      x-accepts:
+      - application/json
+    put:
+      description: Update the chat session.
+      operationId: updateChat
+      parameters:
+      - description: Chat session identifier
+        explode: false
+        in: path
+        name: chatId
+        required: true
+        schema:
+          minLength: 1
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChatUpdateDTO'
+        description: The chat session information to be updated
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: boolean
+          description: OK
+      summary: Update Chat Session
+      tags:
+      - Chat
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /api/v2/character/{characterId}:
+    delete:
+      description: Delete character. Returns success or failure.
+      operationId: deleteCharacter
+      parameters:
+      - description: The characterId to be deleted
+        explode: false
+        in: path
+        name: characterId
+        required: true
+        schema:
+          format: int64
+          type: integer
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: boolean
+          description: OK
+      summary: Delete Character
+      tags:
+      - Character
+      x-accepts:
+      - application/json
+    put:
+      description: "Update character, refer to /api/v2/character/create, required\
+        \ field: characterId. Returns success or failure."
+      operationId: updateCharacter
+      parameters:
+      - description: The characterId to be updated
+        explode: false
+        in: path
+        name: characterId
+        required: true
+        schema:
+          format: int64
+          type: integer
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            example:
+              version: 2
+              name: Second Test Character (New)
+              visibility: public
+              description: Second character description (new)
+              profile: I am Kelvin
+              tags:
+              - test2
+              - demo2
+              - robot
+            schema:
+              $ref: '#/components/schemas/CharacterUpdateDTO'
+        description: The character information to be updated
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: boolean
+          description: OK
+      summary: Update Character
+      tags:
+      - Character
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /api/v2/character/backend/{characterB
+
+# [Conteúdo truncado automaticamente para caber no limite de 30k tokens]

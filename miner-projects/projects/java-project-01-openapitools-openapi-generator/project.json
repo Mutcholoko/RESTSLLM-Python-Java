@@ -1,0 +1,15 @@
+{
+  "full_name": "OpenAPITools/openapi-generator",
+  "repo_url": "https://github.com/OpenAPITools/openapi-generator",
+  "license": "",
+  "stars": 0,
+  "lang": "Java",
+  "openapi_paths": [
+    "modules/openapi-generator-cli/src/test/resources/swagger.yaml"
+  ],
+  "openapi_versions": [
+    "3.x"
+  ],
+  "size_bucket": "large",
+  "domain": "tasks"
+}

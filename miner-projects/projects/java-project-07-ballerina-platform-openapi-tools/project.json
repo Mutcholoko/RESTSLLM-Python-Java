@@ -1,0 +1,15 @@
+{
+  "full_name": "ballerina-platform/openapi-tools",
+  "repo_url": "https://github.com/ballerina-platform/openapi-tools",
+  "license": "",
+  "stars": 0,
+  "lang": "Java",
+  "openapi_paths": [
+    "openapi-cli/src/test/resources/cmd/align/openapi.json"
+  ],
+  "openapi_versions": [
+    "3.x"
+  ],
+  "size_bucket": "large",
+  "domain": "tasks"
+}

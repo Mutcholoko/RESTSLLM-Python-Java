@@ -1,0 +1,1 @@
+Por favor forneça o TSL contendo os cenários do grupo `Tag Manager (for biz, admin)` e os endpoints a serem testados sem incluir `App Meta (for admin)` e `Encryption Manager (for admin)`.

@@ -1,0 +1,12 @@
+domain,repo,url,lang_top1,size_bucket,openapi_paths,openapi_versions
+tasks,OpenAPITools/openapi-generator,https://github.com/OpenAPITools/openapi-generator,Java,large,modules/openapi-generator-cli/src/test/resources/swagger.yaml,3.x
+tasks,freechat-fun/freechat,https://github.com/freechat-fun/freechat,Java,large,freechat-sdk/java/api/openapi.yaml,3.x
+tasks,apache/servicecomb-toolkit,https://github.com/apache/servicecomb-toolkit,Java,large,cli/src/test/resources/swagger.yaml,2.0
+tasks,SORMAS-Foundation/SORMAS-Project,https://github.com/SORMAS-Foundation/SORMAS-Project,Java,large,sormas-rest/swagger.json,3.x
+tasks,OpenAPITools/openapi-style-validator,https://github.com/OpenAPITools/openapi-style-validator,Java,large,specs/split/swagger.yaml,2.0
+tasks,1chz/realworld-java21-springboot3,https://github.com/1chz/realworld-java21-springboot3,Java,medium,api-docs/openapi.yaml,3.x
+tasks,ballerina-platform/openapi-tools,https://github.com/ballerina-platform/openapi-tools,Java,large,openapi-cli/src/test/resources/cmd/align/openapi.json,3.x
+ecommerce,Endava/cats,https://github.com/Endava/cats,Java,large,src/test/resources/openapi.yml,3.x
+ecommerce,isa-group/RESTest,https://github.com/isa-group/RESTest,Java,medium,src/main/resources/Examples/Ex4_ARTestGeneration/swagger.yaml,2.0
+ecommerce,dochia-dev/dochia-cli,https://github.com/dochia-dev/dochia-cli,Java,large,src/test/resources/openapi.yml,3.x
+blog,RobWin/assertj-swagger,https://github.com/RobWin/assertj-swagger,Java,small,src/test/resources/swagger.json,2.0

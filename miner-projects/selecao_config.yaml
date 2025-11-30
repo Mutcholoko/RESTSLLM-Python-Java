@@ -1,0 +1,100 @@
+# Critérios do estudo (parametrizáveis)
+
+min_stars: 100
+
+prefer_languages: ["Java"]   
+
+accept_languages: ["Java"]
+enable_code_search: true
+license_whitelist_spdx:
+  - MIT
+  - Apache-2.0
+  - BSD-2-Clause
+  - BSD-3-Clause
+  - MPL-2.0
+  - GPL-3.0
+  - LGPL-3.0
+  - AGPL-3.0
+  - Unlicense
+  - CC0-1.0
+
+# Diversidade
+
+min_domains:  1            # tarefas, e-commerce, etc. (heurística por palavras-chave)
+
+max_per_domain: 10
+
+size_buckets:              # por LOC/arquivos aproximado (heurística)
+  small_max_files: 100
+  medium_max_files: 800
+
+# Limites de busca e tempo
+
+max_repos: 400
+
+search_page_size: 100
+
+request_timeout_s: 25
+
+max_retries: 5
+
+# Paralelismo e controle de processamento
+
+max_candidates: 1000  # Quantos candidatos no máximo buscar (antes da análise)
+
+max_analisados: 800   # Quantos repositórios efetivamente analisar (corte final)
+
+workers: 8            # 8–12 costuma ir bem; aumente só se seu token tiver limite alto
+
+# Prefiltro rápido (antes de baixar árvore/arquivos)
+
+prefilter_min_stars: 100
+
+prefilter_require_license: true
+
+prefilter_exclude_archived: true  # true = exclui repos arquivados, false = inclui (útil para projetos maduros/estáveis)
+
+# Heurística de "backends executáveis" (sinais)
+
+python_hints:
+  - requirements.txt
+  - pyproject.toml
+  - setup.cfg
+  - poetry.lock
+  - pytest.ini
+  - tox.ini
+  - src/
+  - app/
+  - tests/
+  - conftest.py
+
+# Indicadores de "Docker-only/caixa-preta"
+
+docker_only_redflags:
+  - docker-compose.yml
+  - compose.yaml
+  - Dockerfile
+  - .devcontainer/devcontainer.json
+  - Dockerfile.dev
+
+# Palavras-chave de domínio (heurística simples por caminho/README)
+
+domain_keywords:
+  tasks: ["task", "todo", "kanban"]
+  ecommerce: ["shop", "order", "product", "cart", "checkout"]
+  users: ["user", "auth", "login", "signup", "profile"]
+  books: ["book", "library", "bookstore"]
+  payments: ["payment", "invoice", "billing"]
+  blog: ["post", "blog", "comment"]
+
+# OpenAPI paths aceitos (critério obrigatório: openapi.yaml OU swagger.json)
+
+openapi_filenames:
+  - openapi.yaml
+  - openapi.yml
+  - openapi.json
+  - swagger.json
+  - swagger.yaml
+  - swagger.yml
+
+openapi_version_required: "3."

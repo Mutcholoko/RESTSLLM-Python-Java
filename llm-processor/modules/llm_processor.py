@@ -91,8 +91,12 @@ class LLMProcessor:
         system = FileHelper.load_file(f'{prompts_dir}/{system_file}')
         self.update_system_command(system)
         
-        prompt_files = FileHelper.list_files(prompts_dir)
-        prompt_files.remove(system_file)
+        prompt_files = [
+            file for file in FileHelper.list_files(prompts_dir)
+            if os.path.isfile(os.path.join(prompts_dir, file))
+        ]
+        if system_file in prompt_files:
+            prompt_files.remove(system_file)
         
         llms_len = len(llms)
         prompts_len = len(prompt_files)
